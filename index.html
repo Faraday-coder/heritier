@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joshua Media - Tovuti ya Habari Zenye Kuvutia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #e63946;
+            --secondary: #1d3557;
+            --accent: #f1faee;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --text: #333333;
+            --gradient: linear-gradient(135deg, #040830, #08043b);
+        }
+
+        body {
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header and Navigation */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .logo i {
+            color: var(--accent);
+            margin-right: 12px;
+            font-size: 2.2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .logo span {
+            color: var(--accent);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+            position: relative;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0.7rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::before {
+            width: 100%;
+        }
+
+        nav ul li a i {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            transition: transform 0.3s ease;
+        }
+
+        nav ul li a:hover i {
+            transform: translateY(-3px);
+        }
+
+        nav ul li a:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(29, 53, 87, 0.85), rgba(29, 53, 87, 0.9)), url('https://images.unsplash.com/photo-1585829365295-ab7cd400c167?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(transparent, var(--light));
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4);
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .cta-button:hover {
+            background: #c1121f;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(230, 57, 70, 0.6);
+        }
+
+        /* Breaking News */
+        .breaking-news {
+            background: linear-gradient(90deg, var(--primary), #c1121f);
+            color: white;
+            padding: 1rem 0;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 12px rgba(230, 57, 70, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .breaking-news::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        .breaking-news-content {
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .breaking-label {
+            background: white;
+            color: var(--primary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-right: 1.5rem;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .breaking-label i {
+            margin-right: 8px;
+        }
+
+        .breaking-text {
+            font-weight: 600;
+            font-size: 1.2rem;
+            flex: 1;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            color: var(--secondary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .section-title i {
+            margin-right: 12px;
+            color: var(--primary);
+        }
+
+        /* Articles Grid */
+        .articles {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .article-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .article-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .article-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .article-card:hover .article-image {
+            transform: scale(1.05);
+        }
+
+        .article-content {
+            padding: 1.8rem;
+        }
+
+        .article-category {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .article-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+            line-height: 1.4;
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1.2rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+        }
+
+        .article-meta span {
+            display: flex;
+            align-items: center;
+        }
+
+        .article-meta i {
+            margin-right: 5px;
+            color: var(--primary);
+        }
+
+        .article-excerpt {
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .read-more {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .read-more i {
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .read-more:hover {
+            color: var(--secondary);
+        }
+
+        .read-more:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 100px;
+        }
+
+        .sidebar h2 {
+            color: var(--secondary);
+            margin-bottom: 1.8rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .sidebar h2::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .sidebar h2 i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+
+        .trending-articles {
+            list-style: none;
+        }
+
+        .trending-articles li {
+            margin-bottom: 1.2rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s ease;
+        }
+
+        .trending-articles li:hover {
+            transform: translateX(5px);
+        }
+
+        .trending-articles li:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .trending-articles a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: flex-start;
+            transition: color 0.3s ease;
+        }
+
+        .trending-articles a i {
+            margin-right: 12px;
+            color: var(--primary);
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .trending-articles a:hover {
+            color: var(--primary);
+        }
+
+        /* Featured Section */
+        .featured-section {
+            margin-bottom: 4rem;
+        }
+
+        .featured-articles {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .featured-article {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            display: flex;
+            transition: all 0.3s ease;
+        }
+
+        .featured-article:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .featured-image {
+            width: 45%;
+            object-fit: cover;
+        }
+
+        .featured-content {
+            padding: 2rem;
+            width: 55%;
+        }
+
+        /* Newsletter Section */
+        .newsletter {
+            background: var(--gradient);
+            padding: 4rem 2rem;
+            border-radius: 16px;
+            margin: 4rem 0;
+            text-align: center;
+            color: white;
+            box-shadow: 0 10px 30px rgba(29, 53, 87, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        .newsletter h2 {
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .newsletter h2 i {
+            margin-right: 12px;
+            color: var(--accent);
+        }
+
+        .newsletter p {
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 1;
+            font-size: 1.1rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .newsletter-form button {
+            background: var(--accent);
+            color: var(--secondary);
+            border: none;
+            padding: 0 2rem;
+            border-radius: 0 50px 50px 0;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-form button:hover {
+            background: white;
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.8rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            font-size: 1.4rem;
+        }
+
+        .footer-section h3 i {
+            margin-right: 12px;
+            color: var(--primary);
+        }
+
+        .footer-section p {
+            color: #ccc;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section ul li a i {
+            margin-right: 10px;
+            width: 20px;
+            color: var(--primary);
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .social-icons {
+            display: flex;
+            margin-top: 1.5rem;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 12px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1100px) {
+            .featured-article {
+                flex-direction: column;
+            }
+            
+            .featured-image, .featured-content {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-articles {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .sidebar {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 1.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .breaking-news-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .breaking-label {
+                margin-right: 0;
+                margin-bottom: 0.8rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input, .newsletter-form button {
+                border-radius: 50px;
+                margin-bottom: 10px;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .articles {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero {
+                padding: 4rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+        }
+        /* Live Clock Styles */
+        .live-clock-container {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            margin-left: 1rem;
+            font-weight: 600;
+        }
+
+        .live-clock-container i {
+            margin-right: 8px;
+            color: var(--accent);
+        }
+
+        #live-clock {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Breaking News Bar -->
+    <div class="breaking-news">
+        <div class="container breaking-news-content">
+            <div class="breaking-label">
+                <i class="fas fa-bolt"></i> Breaking News
+            </div>
+            <div class="breaking-text">Rais Dr Samia Suluhu Hasan atoa tamko muhimu kuhusu uchaguzi na Usalama unaondelea ndani ya nchi ya tanzania. Timu ya Simba na Yanga zote zimeshinda mechi zao za jana!.</div>
+        </div>
+    </div>
+
+    <!-- Header and Navigation -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-newspaper"></i>
+                Joshua<span>Media</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" target="_blank"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="news.html" target="_blank"><i class="fas fa-newspaper"></i> News</a></li>
+                    <li><a href="./sports.html" target="_blank"><i class="fas fa-futbol"></i> Sports</a></li>
+                    <li><a href="entertainment.html" target="_blank"><i class="fas fa-film"></i> Entertainment</a></li>
+                    <li><a href="#business.html"><i class="fas fa-chart-line"></i> Business</a></li>
+                    <li><a href="science.html"  target="_blank"><i class="fas fa-flask"></i> Science</a></li>
+                    <li><a href="science.html" target="_blank"><i class="fas fa-landmark"></i> Politics</a></li>
+                    <li><a href="about.html" target="_blank"><i class="fas fa-info-circle"></i> About Me</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Habari Zenye Kuvutia Kutoka Kote Duniani</h1>
+            <p>Pata habari za kisasa, zenye uhakika na usahihi kutoka pande zote za dunia. Tunakuletea matangazo ya kwanza kabisa.</p>
+            <a href="https://www.bbc.com/swahili" class="cta-button" target="_blank">Soma Habari Zaidi <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Featured Section -->
+        <section class="featured-section">
+            <h2 class="section-title"><i class="fas fa-star"></i> Habari Muhimu Zaidi</h2>
+            <div class="featured-articles">
+                <article class="featured-article">
+                    <img src="zungu.jpg" alt="Featured Article" class="featured-image">
+                    <div class="featured-content">
+                        <span class="article-category">Politics</span>
+                        <h2 class="article-title">Mabadiliko Makubwa Yanayotarajiwa Katika Bunge</h2>
+                        <div class="article-meta">
+                            <span><i class="far fa-clock"></i> right now</span>
+                            <span><i class="far fa-eye"></i> 0</span>
+                            <span><i class="far fa-comment"></i> 0</span>
+                        </div>
+                        <p class="article-excerpt">Taarifa zilizo tufikia hivi punde ni kwamba Mbunge wa ilala MUSA AZZAN ZUNGU amechaguliwa kwa kishindo kuwa mgombea uspika wa jamhuri ya muungano wa tanzania kupitia Chama Cha mapinduzi katika uchaguzi ulio malizika kwa kura 348 zungu akimshinda STEPHEN MASELE aliyepata kua 16...</p>
+                        <a href="https://www.facebook.com/100066278391994/posts/pfbid026UhX6UfFh2nyGrBZhZXY5uZRHUwLMXMFqMxTVpbganeSPEWDim63LvSUPuzoKV7Al/" class="read-more">Soma Zaidi <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                <article class="featured-article">
+                    <img src="Lewandowski.jpeg" alt="Featured Article" class="featured-image">
+                    <div class="featured-content">
+                        <span class="article-category">Sports</span>
+                        <h2 class="article-title">Barcelona yaibuka na ushindi Mnono dhidi  ya celta Vigo</h2>
+                        <div class="article-meta">
+                            <span><i class="far fa-clock"></i> now</span>
+                            <span><i class="far fa-eye"></i> 3,421</span>
+                            <span><i class="far fa-comment"></i> 287</span>
+                        </div>
+                        <p class="article-excerpt">Timu ya Barcelona imeibuka washindi na  kufanikiwa kunyakuwa alama zote tatu kwenye mchezo wao na Celta Vigo. Mchezo ambao ulianza kuonekana mgumu kwa miamba ya Catalunya hao ambao ulikuwa piga ni kupige kisha na kuja kutetea ushindi wao wa kinono sana. Katika mchezo huo mwamba  Lewandoswski aliweza kuibuka na magoli matatu nakuonyesha uhimara wake baada ya kurejea kutoka kwenye majeruhi...</p>
+                        <a href="https://www.bbc.com/swahili" class="read-more" target="_blank">Soma Zaidi <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <div class="main-content">
+            <!-- Articles Section -->
+            <section class="articles-section">
+                <h2 class="section-title"><i class="fas fa-newspaper"></i> Habari Za Hivi Karibuni</h2>
+                <div class="articles">
+                    <!-- Article 1 -->
+                    <article class="article-card">
+                        <img src="pacome.jpg" alt="Article Image" class="article-image">
+                        <div class="article-content">
+                            <span class="article-category">Sports</span>
+                            <h2 class="article-title">Mabingwa Wa Ligi Kuyaanza Vizuri Msimu Mpya</h2>
+                            <div class="article-meta">
+                                <span><i class="far fa-clock"></i> Now</span>
+                                <span><i class="far fa-eye"></i> 0</span>
+                            </div>
+                            <p class="article-excerpt">Timu ya Yanga imeanza msimu mpya kwa ushindi wa mabao 3-0 dhidi ya timu ya Simba katika mechi ya kufungua ligi.</p>
+                            <a href="https://www.mwanaspoti.co.tz/" class="read-more" target="_blank">Soma Zaidi <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+                      <!-- Article 2 -->
+                    <article class="article-card">
+                        <img src="samia.jpg" alt="Article Image" class="article-image">
+                        <div class="article-content">
+                            <span class="article-category">Ikulu</span>
+                            <h2 class="article-title">Rai Samia atoa Onyo </h2>
+                            <div class="article-meta">
+                                <span><i class="far fa-clock"></i> sasa</span>
+                                <span><i class="far fa-eye"></i> 1,932</span>
+                            </div>
+                            <p class="article-excerpt">Rais Samia Suluhu ametoa onyo kwa wale wote waliochochea uvunjifu wa amani nchini Tanzania.
+Amesema hayo kwenye Hotuba yake ya kwanza baada ya kuapishwa Mjini Dodoma..</p>
+                            <a href="https://www.ikulu.go.tz/" class="read-more" target="_blank">Soma Zaidi <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+                    <!-- Article 3 -->
+                    <article class="article-card">
+                        <img src="putin.jpg" alt="Article Image" class="article-image">
+                        <div class="article-content">
+                            <span class="article-category">Business</span>
+                            <h2 class="article-title">Uwekezaji wa Kinawa Russia kuhusu Uranium Unavunja Rekodi Nchini</h2>
+                            <div class="article-meta">
+                                <span><i class="far fa-clock"></i> 6 saa zilizopita</span>
+                                <span><i class="far fa-eye"></i> 2,154</span>
+                            </div>
+                            <p class="article-excerpt">Uwekezaji kutoka Russia umefikia kiwango cha juu zaidi katika historia ya nchi hii mwaka huu.Ambapo pia Rais wa Urusi Vdlamir Putin ameweza kumpongeza Rais wa Tanzania kwa lkushinda kwenye uchaguzi wake mkuu mwaka huu na kuibuka mshindi kwa asilimia 97.82%</p>
+                            <a href="https://www.ikulu.go.tz/" class="read-more" target="_blank">Soma Zaidi <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                    <!-- Article 4 -->
+                    <article class="article-card">
+                        <img src="diamond.jpg" alt="Article Image" class="article-image">
+                        <div class="article-content">
+                            <span class="article-category">Entertainment</span>
+                            <h2 class="article-title">Mwanamuziki Maarufu Atoa tamko lake.</h2>
+                            <div class="article-meta">
+                                <span><i class="far fa-clock"></i> 8 saa zilizopita</span>
+                                <span><i class="far fa-eye"></i> 3,542</span>
+                            </div>
+                            <p class="article-excerpt">Diamond Platnumz ametoa maoni yake baada ya kukaa kimya kwa mda mrefu kubusu kile kinachoendelea nchini tanzania kuhusu ya usalama iliyo jitokeza siku ya uchaguzi ya tarehe 29 octoba. kupitia insta story yake ameweza kuwandika kuwa " Kuwa Msani wa tanzania ni kazi kubwa sana".</p>
+                            <a href="https://www.instagram.com/diamondplatnumz/" class="read-more" target="_blank">Soma Zaidi <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                    <!-- Article 5 -->
+                    <article class="article-card">
+                        <img src="elon.jpg" alt="Article Image" class="article-image">
+                        <div class="article-content">
+                            <span class="article-category">Science</span>
+                            <h2 class="article-title">Elon Musk ametoa Kifurushi Kipya</h2>
+                            <div class="article-meta">
+                                <span><i class="far fa-clock"></i> 10 saa zilizopita</span>
+                                <span><i class="far fa-eye"></i> 1,932</span>
+                            </div>
+                            <p class="article-excerpt">Mmiliki wa mtandao wa X zamani twiter Bilionea Elon Musk ametowa offaya dola milioni moja kwa mtu yeyote akaweza kudukuwa kampuni yake ya Spaxe X.</p>
+                            <a href="https://x.com/elonmusk?s=09" class="read-more" target="_blank">Soma Zaidi <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                    <!-- article 6 -->
+                    <article class="article-card">
+                        <img src="lissu.jpg" alt="Article Image" class="article-image">
+                        <div class="article-content">
+                            <span class="article-category">Trending Tanzania</span>
+                            <h2 class="article-title">Mwenyeketi Wa Chadema Tundu Lisu ashindwa kufikishwa Mahakani leo hii.</h2>
+                            <div class="article-meta">
+                                <span><i class="far fa-clock"></i> 10 saa zilizopita</span>
+                                <span><i class="far fa-eye"></i> 1,932</span>
+                            </div>
+                            <p class="article-excerpt">Kesi ya uhaini inayomkabili Mwenyekiti wa Chama cha Demokrasia na Maendeleo (CHADEMA), Tundu Lissu, ambayo ilikuwa iendelee leo Jumatatu, Novemba 10, 2025, imeahirishwa na kupelekwa hadi Jumatano, Novemba 12, mwaka huu.Mahakama chini ya Jaji Danstan Ndunguru haikukubali ombi la upande wa Jamhuri la kuahirisha kwa siku 14, na badala yake ikaamua kuwa shauri hilo litaendelea Jumatano ya wiki hii, Novemba 12, 2025.</p>
+                            <a href="https://chadema.or.tz/" class="read-more" target="_blank">Soma Zaidi <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+                      <!-- Article 7-->
+                    <article class="article-card">
+                        <img src="immigration.jpg" alt="Article Image" class="article-image">
+                        <div class="article-content">
+                            <span class="article-category">Immigration</span>
+                            <h2 class="article-title">Kutoka makao Makuu ya Immigration Tanzania</h2>
+                            <div class="article-meta">
+                                <span><i class="far fa-clock"></i> siasa</span>
+                                <span><i class="far fa-eye"></i> 1,932</span>
+                            </div>
+                            <p class="article-excerpt">Kesi ya uhaini inayomkabili Mwenyekiti wa Chama cha Demokrasia na Maendeleo (CHADEMA), Tundu Lissu, ambayo ilikuwa iendelee leo Jumatatu, Novemba 10, 2025, imeahirishwa na kupelekwa hadi Jumatano, Novemba 12, mwaka huu.
+Awali, kesi hiyo ilitarajiwa kuendelea kwa upande wa Jamhuri kuwasilisha shahidi wa nne, lakini mashahidi waliopaswa kufika kutoka mikoa ya Ruvuma na Mbeya hawakuweza kusafiri kufika jijini Dar es Salaam kutokana na hali ya kutokuwa na utulivu iliyoripotiwa katika baadhi ya maeneo ya jiji hilo.
+Wakili wa Serikali Mkuu, Thawabu Issa, ameeleza Mahakama kuwa kutokana na changamoto hizo za kiusalama, mashahidi hawakuweza kufika.
+                            <a href="https://www.immigration.go.tz/" class="read-more" target="_blank">Soma Zaidi <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+                     <!-- Article 8 -->
+                    <article class="article-card">
+                        <img src="marehemu.jpg" alt="Article Image" class="article-image">
+                        <div class="article-content">
+                            <span class="article-category">Nyarugusu Msiba</span>
+                            <h2 class="article-title"> Mchungaji wa Free Methodisti church Marekani Ev.Sylvester Niyongabo Amefariki Dunia</h2>
+                            <div class="article-meta">
+                                <span><i class="far fa-clock"></i> 10 saa zilizopita</span>
+                                <span><i class="far fa-eye"></i> 1,932</span>
+                            </div>
+                            <p class="article-excerpt">Mchungaji wa kanisa la Free Methodist marekani marehemu Pastor <b> Silverster Niyongabo</b>amefariki Dunia huko marekani katika state ya texas. ikumbukwe kuwa mchungazi huyo kabla ajaokoka alikuwa mchezaji wa team ya GHI1 Bilube hapo kambini nyarugusu akijulikana kwa jina maridadi kabisa la <b>Simple</b> .</p>
+                            <a href="https://www.facebook.com/100067813815731/posts/pfbid0ku8g8NZnLvFkFEDJR2H71vMj8eyjpCAh2h3VCVDb3pt3Du9tUkWRjot6r11EtTXRl/?app=fbl" class="read-more" target="_blank">Soma Zaidi <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+                     <!-- Article 9 -->
+                    <article class="article-card">
+                        <img src="FARA 12.jpg" alt="Article Image" class="article-image">
+                        <div class="article-content">
+                            <span class="article-category">INS Fraternity</span>
+                            <h2 class="article-title"> Coach Heritier Ilunga ndio mwenye hii page ya Joshua Media.</h2>
+                            <div class="article-meta">
+                                <span><i class="far fa-clock"></i> 10 saa zilizopita</span>
+                                <span><i class="far fa-eye"></i> 1,932</span>
+                            </div>
+                            <p class="article-excerpt"> Pia ameaalika walimu na wanafunzi kuja kusoma masomo am,bayo ni ya bure kwenye shule la fraternite ambapo masomo yanaotolewa ni ENGLISH,GRAPHIC DESIGN,COMPUTER SCIENCE, CODING NA PROGRAMMING  kwa watu wote ambao wanaitaji kujisomea ni bure kabisa.</p>
+                            <a href="https://www.facebook.com/alphonse.nzese.9" class="read-more" target="_blank">Soma Zaidi <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+                     <!-- Article 10 -->
+                    <article class="article-card">
+                        <img src="makazi.jpg" alt="Article Image" class="article-image">
+                        <div class="article-content">
+                            <span class="article-category">Kambini Nyarugusu</span>
+                            <h2 class="article-title"> Mkuu wa kambi ya wakimbizi Nyarugusu Mh siasa Manjenje</h2>
+                            <div class="article-meta">
+                                <span><i class="far fa-clock"></i> 10 saa zilizopita</span>
+                                <span><i class="far fa-eye"></i> 1,932</span>
+                            </div>
+                            <p class="article-excerpt"> Ofisi ya mkuu wa kambi inawatangazia wakimbizi na waomba hifadhi wote wa kambi ya Nyarugusu kuwa,mkimbizi yeyote ambaye alikamatiwa pikipiki yake kambini na kupelekwa polisi kasulu anapaswa kufika Ofisini na Nyaraka zote halali za umiliki wa pikipiki ili apewe kibali cha kwenda polisi kasulu kufuatilia pikipiki yake. usikiapo tangazo hili mtaarifu na mwenzako.</p>
+                            <a href="https://www.facebook.com/100067813815731/posts/pfbid0345g4kVd6HYLDqy9pGo7dvYvsNzVgx69REh9kNP9cWzFE3wyLePvi9UDwSyD5sUXul/?app=fbl" class="read-more" target="_blank">Soma Zaidi <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h2><i class="fas fa-fire"></i> Habari Zinazovuma</h2>
+                <ul class="trending-articles">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Mwenyeketi Wa Chadema Tundu Lisu ashindwa kufikishwa Mahakani leo hii</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Serikali yatoa onyo kuhusu mabadiliko ya hali ya hewa</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Mwanariadha wetu ashinda medali ya dhahabu katika mashindano ya kimataifa</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Kampuni ya ndege yaanza safari mpya ya ndege ya moja kwa moja</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Umoja wa klabu za waandishi wa habari tanzania UTPC kuungana na watanzani</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Gwajima,Lema,Mnyika wasakwa wadaiwa kuhusika octoba 29</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Dkt tulia atangaza kujiondoa kugombea uspika</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i>Kagame akanusha kumuandalia njia binti wake kuwa rais</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Jimbo kuu la Katoliki dar kuwambea waliofariki uchaguzi oktoba 29</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> BBC yatikisika mkurugenzi mkuu na mtendaji wote kujiuzuru</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Wabunge wote wateule wataitwa bungeni dodoma</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i>Wakimbizi wa kambi ya Nyarugusu waaswa kutumia mtandao  kwa kufata sheria za kambi</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Shule la secondary lafraternity latoka la kwanza kwa mashindano ya uchoraji  </a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i>INS kuja na mafunzo mapya ya walimu pamoja na ma aCoach wao wote</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i>Mkuu wa kambi awatangazia wakimbizi wote kwenda kuchukuwa pikipiki zao pamoja na beskeli wakiwa na vitambulisho halali vya majina yao</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Heritier Ilunga kuanza mafunzo ya Graphic Design ,Coider,programming kwenye shule la fraternite secondary</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Je unataka kuwa muislam?</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Wakimbizi waishio kambini nyarufusu wasjhauriwa kuishi kambni hapo kwa kufuata sheria za nchi na sheria za kambi zilizowekwa toka mwaka 1998</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Kesi ya uhaini inayomkabili Mwenyekiti wa Chama cha Demokrasia na Maendeleo (CHADEMA), Tundu Lissu, ambayo ilikuwa iendelee leo Jumatatu, Novemba 10, 2025, imeahirishwa na kupelekwa hadi Jumatano, Novemba 12, mwaka huu.
+Awali, kesi hiyo ilitarajiwa kuendelea kwa upande wa Jamhuri kuwasilisha shahidi wa nne, lakini mashahidi waliopaswa kufika kutoka mikoa ya Ruvuma na Mbeya hawakuweza kusafiri kufika jijini Dar es Salaam kutokana na hali ya kutokuwa na utulivu iliyoripotiwa katika baadhi ya maeneo ya jiji hilo.
+Wakili wa Serikali Mkuu, Thawabu Issa, ameeleza Mahakama kuwa kutokana na changamoto hizo za kiusalama, mashahidi hawakuweza kufika, hivyo akaomba kesi iahirishwe kwa mujibu wa kifungu cha 302(a) cha Sheria ya Mwenendo wa Makosa ya Jinai, Sura ya 20 (Toleo la 2023).
+Hata hivyo, Mahakama chini ya Jaji Danstan Ndunguru haikukubali ombi la upande wa Jamhuri la kuahirisha kwa siku 14, na badala yake ikaamua kuwa shauri hilo litaendelea Jumatano ya wiki hii, Novemba 12, 2025.</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Mmiliki wa mtandao wa X zamani twiter Bilionea Elon Musk ametowa offaya dola milioni moja kwa mtu yeyote akaweza kudukuwa kampuni yake ya Spaxe X</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> je unataka maisha bora? ishi </a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Mtaalamu wa afya atoa ushauri kuhusu lishe bora</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Mtaalamu wa afya atoa ushauri kuhusu lishe bora</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Mtaalamu wa afya atoa ushauri kuhusu lishe bora</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Mtaalamu wa afya atoa ushauri kuhusu lishe bora</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Mtaalamu wa afya atoa ushauri kuhusu lishe bora</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Mtaalamu wa afya atoa ushauri kuhusu lishe bora</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Mtaalamu wa afya atoa ushauri kuhusu lishe bora</a></li>
+                   
+                </ul>
+            </aside>
+        </div>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter">
+            <h2><i class="fas fa-envelope"></i> Jiandikishe Kwa Habari zetu xa uhakika</h2>
+            <p><i>Jiandikishe kwa orodha yetu ya barua pepe na upate habari za michezo, siasa na matukio muhimu moja kwa moja kwenye barua pepe yako.</i></p>
+            <form class="newsletter-form" action="https://formspree.io/f/xpwboqdz" method="POST">
+                <input type="email" name="email" placeholder="Weka barua pepe yako" required>
+                <button type="submit">Join</button>
+            </form>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-info-circle"></i> About Me</h3>
+                    <p><b><h3>Joshua Media</h3></b> Ni tovuti ya habari inayolenga kutoa habari za kisasa, zenye uhakika na usahihi kwa wateja wetu. Tunazingatia michezo, siasa, biashara na burudani.</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/alphonse.nzese.9" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://whatsapp.com/dl/" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://x.com/Heritierilun?s=09" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/heritier_ilungaa?igsh=MXdidHVvazFvcGpsag==" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://youtube.com/@nzesetz6485?si=0ZlOj6iCILskf2CZ" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-link"></i> Viungo Muhimu</h3>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="news.html"><i class="fas fa-newspaper"></i> News</a></li>
+                        <li><a href="sports.html" target="_blank"><i class="fas fa-futbol"></i> Sports</a></li>
+                        <li><a href="entertainment.html" target="_blank"><i class="fas fa-film"></i> Enterrtainment</a></li>
+                        <li><a href="business.html" target="_blank"><i class="fas fa-chart-line"></i> Business</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-address-book"></i> Contact Me</h3>
+                    <ul>
+                        <li><a href="https://whatsapp.com/dl/code=IJscdXKGo9?mode=tac" target="_blank"><i class="fas fa-phone"></i> +255 757 539 470</a></li>
+                        <li><a href="mailto:nzesetz147@gmail.com" target="_blank"><i class="fas fa-envelope"></i> nzesetz147@gmail.com</a></li>
+                        <li><a href="https://maps.app.goo.gl/Z6yLUuwQZXzeqY3z6" target="_blank"><i class="fas fa-map-marker-alt"></i> S.L.P 1234, Nyarugusu Camp,Village G1.</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Monday - friday: 8:00 - 00:00</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Joshua Media.All rights reserved. |This website was made with love by JoshuaMedia.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

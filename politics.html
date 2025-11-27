@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joshua Media - Siasa 2025</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #e63946;
+            --secondary: #1d3557;
+            --accent: #f1faee;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --text: #333333;
+            --gradient: linear-gradient(135deg, #040830, #08043b);
+            --politics-gradient: linear-gradient(135deg, #8a2be2, #9932cc);
+            --africa-color: #e63946;
+            --europe-color: #1d3557;
+            --asia-color: #2a9d8f;
+            --americas-color: #e9c46a;
+            --oceania-color: #f4a261;
+        }
+
+        body {
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header and Navigation */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .logo i {
+            color: var(--accent);
+            margin-right: 12px;
+            font-size: 2.2rem;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0.7rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a i {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        nav ul li a:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Breaking News Bar with Live Clock */
+        .breaking-news {
+            background: linear-gradient(90deg, var(--primary), #c1121f);
+            color: white;
+            padding: 1rem 0;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 12px rgba(230, 57, 70, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .breaking-news-content {
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .breaking-label {
+            background: white;
+            color: var(--primary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-right: 1.5rem;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .breaking-label i {
+            margin-right: 8px;
+        }
+
+        .breaking-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+            flex: 1;
+        }
+
+        /* Live Clock Styles */
+        .live-clock-container {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            margin-left: 1rem;
+            font-weight: 600;
+        }
+
+        .live-clock-container i {
+            margin-right: 8px;
+            color: var(--accent);
+        }
+
+        #live-clock {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        /* Politics Hero Section */
+        .politics-hero {
+            background: linear-gradient(rgba(138, 43, 226, 0.85), rgba(153, 50, 204, 0.9)), url('https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .politics-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .politics-hero p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Continent Filters */
+        .continent-filters {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .filters-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            background: var(--light);
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .filter-btn.africa:hover, .filter-btn.africa.active {
+            background: var(--africa-color);
+            border-color: var(--africa-color);
+        }
+
+        .filter-btn.europe:hover, .filter-btn.europe.active {
+            background: var(--europe-color);
+            border-color: var(--europe-color);
+        }
+
+        .filter-btn.asia:hover, .filter-btn.asia.active {
+            background: var(--asia-color);
+            border-color: var(--asia-color);
+        }
+
+        .filter-btn.americas:hover, .filter-btn.americas.active {
+            background: var(--americas-color);
+            border-color: var(--americas-color);
+        }
+
+        .filter-btn.oceania:hover, .filter-btn.oceania.active {
+            background: var(--oceania-color);
+            border-color: var(--oceania-color);
+        }
+
+        /* Politics Grid */
+        .politics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .politics-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .politics-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .politics-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .politics-content {
+            padding: 1.5rem;
+        }
+
+        .politics-continent {
+            display: inline-block;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .politics-continent.africa {
+            background: var(--africa-color);
+        }
+
+        .politics-continent.europe {
+            background: var(--europe-color);
+        }
+
+        .politics-continent.asia {
+            background: var(--asia-color);
+        }
+
+        .politics-continent.americas {
+            background: var(--americas-color);
+            color: #333;
+        }
+
+        .politics-continent.oceania {
+            background: var(--oceania-color);
+            color: #333;
+        }
+
+        .politics-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+            line-height: 1.4;
+        }
+
+        .politics-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+        }
+
+        .politics-meta span {
+            display: flex;
+            align-items: center;
+        }
+
+        .politics-meta i {
+            margin-right: 5px;
+            color: var(--primary);
+        }
+
+        .politics-excerpt {
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .read-more {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .read-more i {
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .read-more:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Source Badge */
+        .source-badge {
+            display: inline-block;
+            background: #f0f0f0;
+            color: #666;
+            padding: 0.2rem 0.7rem;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            margin-left: 0.5rem;
+            font-weight: 600;
+        }
+
+        /* Elections Section */
+        .elections-section {
+            background: var(--politics-gradient);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .elections-section h2 {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .elections-section h2 i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .elections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .election-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .election-card:hover {
+            transform: scale(1.05);
+        }
+
+        .election-country {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .election-date {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .election-status {
+            font-weight: 600;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Auto Update Notification */
+        .auto-update-notification {
+            background: #2a9d8f;
+            color: white;
+            padding: 0.8rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.8rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            font-size: 1.4rem;
+        }
+
+        .footer-section h3 i {
+            margin-right: 12px;
+            color: var(--primary);
+        }
+
+        .footer-section p {
+            color: #ccc;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section ul li a i {
+            margin-right: 10px;
+            width: 20px;
+            color: var(--primary);
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .social-icons {
+            display: flex;
+            margin-top: 1.5rem;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 12px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* News Sources Section */
+        .news-sources {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 3rem;
+        }
+
+        .sources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .source-card {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .source-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .source-logo {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .source-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-left-color: var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .politics-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 1.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0.5rem;
+            }
+
+            .politics-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .politics-hero p {
+                font-size: 1.2rem;
+            }
+
+            .breaking-news-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .breaking-label {
+                margin-right: 0;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .sources-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+
+        @media (max-width: 576px) {
+            .politics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .politics-hero {
+                padding: 3rem 0;
+            }
+            
+            .elections-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header and Navigation -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-landmark"></i>
+                Joshua<span>Media</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" target="_blank"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="news.html" target="_blank"><i class="fas fa-newspaper"></i> News</a></li>
+                    <li><a href="sports.html" target="_blank"><i class="fas fa-futbol"></i> Sports</a></li>
+                    <li><a href="entertainment.html" target="_blank"><i class="fas fa-film"></i> Entertainment</a></li>
+                    <li><a href="business.html" target="_blank"><i class="fas fa-chart-line"></i> Business</a></li>
+                    <li><a href="science.html" target="_blank"><i class="fas fa-flask"></i> Science</a></li>
+                    <li><a href="politics.html" style="background: rgba(255, 255, 255, 0.2);"><i class="fas fa-landmark"></i> Politics</a></li>
+                    <li><a href="about.html" target="_blank"><i class="fas fa-info-circle"></i> About Me</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breaking News Bar with Live Clock -->
+    <div class="breaking-news">
+        <div class="container breaking-news-content">
+            <div class="breaking-label">
+                <i class="fas fa-bolt"></i> SIASA 2025
+            </div>
+            <div class="breaking-text" id="breaking-text">Habari za kisiasa zinazobadilika kila dakika</div>
+            <div class="live-clock-container">
+                <i class="fas fa-clock"></i>
+                <span id="live-clock">Loading...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auto Update Notification -->
+    <div class="container">
+        <div class="auto-update-notification" id="update-notification">
+            <i class="fas fa-sync-alt"></i> Habari mpya zimewasili! Kusanya moja kwa moja
+        </div>
+    </div>
+
+    <!-- Politics Hero Section -->
+    <section class="politics-hero">
+        <div class="container">
+            <h1><b>Siasa 2025</b></h1>
+            <p><i>Pata habari za hivi punde za siasa, uchaguzi, sera za kiserikali na mabadiliko ya kisiasa kutoka duniani kote.</i></p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Elections Section -->
+        <section class="elections-section">
+            <h2><i class="fas fa-vote-yea"></i> Uchaguzi Unaokuja 2025</h2>
+            <div class="elections-grid">
+                <div class="election-card">
+                    <div class="election-country">TANZANIA</div>
+                    <div class="election-date">Oktoba 29 2025</div>
+                    <div class="election-status">Uchaguzi Mkuu</div>
+                </div>
+                <div class="election-card">
+                    <div class="election-country">DR CONGO</div>
+                    <div class="election-date"> Desemba 2025 </div>
+                    <div class="election-status">Uchaguzi wa Rais</div>
+                </div>
+                <div class="election-card">
+                    <div class="election-country">GHANA</div>
+                    <div class="election-date">Novemba 2025</div>
+                    <div class="election-status">Uchaguzi wa Bunge</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- News Sources Section -->
+        <section class="news-sources">
+            <h2 style="font-size: 1.8rem; margin-bottom: 1.5rem; color: var(--secondary); display: flex; align-items: center;">
+                <i class="fas fa-newspaper"></i> Vyombo vya Habari vya Uhakika
+            </h2>
+            <div class="sources-grid">
+                <div class="source-card">
+                    <div class="source-logo"><i class="fas fa-globe"></i></div>
+                    <div class="source-name">BBC Swahili</div>
+                </div>
+                <div class="source-card">
+                    <div class="source-logo"><i class="fas fa-broadcast-tower"></i></div>
+                    <div class="source-name">DW Kiswahili</div>
+                </div>
+                <div class="source-card">
+                    <div class="source-logo"><i class="fas fa-tv"></i></div>
+                    <div class="source-name">TBC Taifa</div>
+                </div>
+                <div class="source-card">
+                    <div class="source-logo"><i class="fas fa-microphone"></i></div>
+                    <div class="source-name">Clouds Media</div>
+                </div>
+                <div class="source-card">
+                    <div class="source-logo"><i class="fas fa-satellite"></i></div>
+                    <div class="source-name">Al Jazeera</div>
+                </div>
+                <div class="source-card">
+                    <div class="source-logo"><i class="fas fa-globe-africa"></i></div>
+                    <div class="source-name">AFP Africa</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Continent Filters -->
+        <section class="continent-filters">
+            <div class="filters-container">
+                <button class="filter-btn active" data-filter="all">Zote</button>
+                <button class="filter-btn africa" data-filter="africa">Afrika</button>
+                <button class="filter-btn europe" data-filter="europe">Ulaya</button>
+                <button class="filter-btn asia" data-filter="asia">Asia</button>
+                <button class="filter-btn americas" data-filter="americas">Marekani</button>
+                <button class="filter-btn oceania" data-filter="oceania">Australia</button>
+            </div>
+        </section>
+
+        <!-- Loading Spinner -->
+        <div class="loading-spinner" id="loading-spinner">
+            <div class="spinner"></div>
+            <p>Inapakia habari za kisiasa...</p>
+        </div>
+
+        <!-- Politics Grid -->
+        <section class="politics-section">
+            <h2 style="font-size: 2rem; margin-bottom: 2rem; color: var(--secondary); display: flex; align-items: center;">
+                <i class="fas fa-landmark"></i> Habari Mpya za Siasa 2025
+            </h2>
+            <div class="politics-grid" id="politics-grid">
+                <!-- Politics articles will be loaded here automatically -->
+            </div>
+        </section>
+
+        <!-- Load More Button -->
+        <div style="text-align: center; margin: 3rem 0;">
+            <button id="load-more-btn" style="background: var(--primary); color: white; border: none; padding: 1rem 2rem; border-radius: 25px; font-weight: bold; cursor: pointer; transition: all 0.3s ease;">
+                Pakua Zaidi ya Habari <i class="fas fa-arrow-down"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-info-circle"></i> About Me</h3>
+                    <p><b>Joshua Media</b> ni tovuti ya habari inayolenga kutoa habari za kisasa, zenye uhakika na usahihi kwa wateja wetu. Tunazingatia michezo, siasa, biashara na burudani.</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/alphonse.nzese.9" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://whatsapp.com/dl/" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://x.com/Heritierilun?s=09" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/heritier_ilungaa?igsh=MXdidHVvazFvcGpsag==" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://youtube.com/@nzesetz6485?si=0ZlOj6iCILskf2CZ" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-link"></i> Viungo Muhimu</h3>
+                    <ul>
+                        <li><a href="index.html" target="_blank"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="news.html" target="_blank"><i class="fas fa-newspaper"></i> News</a></li>
+                        <li><a href="sports.html" target="_blank"><i class="fas fa-futbol"></i> Sports</a></li>
+                        <li><a href="entertainment.html" target="_blank"><i class="fas fa-film"></i> Entertainment</a></li>
+                        <li><a href="politics.html" target="_blank"><i class="fas fa-landmark"></i> Politics</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-address-book"></i> Contact Me</h3>
+                    <ul>
+                        <li><a href="https://whatsapp.com/dl/code=IJscdXKGo9?mode=tac"><i class="fas fa-phone"></i> +255 757 539 470</a></li>
+                        <li><a href="mailto:nzesetz147@gmail.com"><i class="fas fa-envelope"></i> nzesetz147@gmail.com</a></li>
+                        <li><a href="https://maps.app.goo.gl/Z6yLUuwQZXzeqY3z6"><i class="fas fa-map-marker-alt"></i> S.L.P 1234, Nyarugusu Camp, Village G1</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Monday - Friday: 8:00 - 00:00</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Joshua Media. All rights reserved. | This website was made with love by JoshuaMedia.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Digital Clock Function
+        function updateClock() {
+            const now = new Date();
+            const days = ['Jumapili', 'Jumatatu', 'Jumanne', 'Jumatano', 'Alhamisi', 'Ijumaa', 'Jumamosi'];
+            const day = days[now.getDay()];
+            
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            let seconds = now.getSeconds();
+            
+            // Add leading zeros
+            hours = hours < 10 ? '0' + hours : hours;
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+            
+            const timeString = `${hours}:${minutes}:${seconds}`;
+            document.getElementById('live-clock').textContent = timeString;
+        }
+
+        // Update clock immediately and then every second
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        // Real-time politics data with proper images and sources
+        const politicsData = [
+            {
+                title: "Rais Samia Suluhu Hassan atangaza badiliko la waziri mkuu - Juni 2025",
+                continent: "africa",
+                excerpt: "Rais Samia Suluhu Hassan amefanya mabadiliko makubwa ya baraza la mawaziri, akimwajiri Kassim Majaliwa kuwa waziri mkuu mpya...",
+                image: "https://images.unsplash.com/photo-1580130379624-3a069adbffc5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.ikulu.go.tz",
+                sourceName: "Ikulu Tanzania",
+                time: "Sasa hivi"
+            },
+            {
+                title: "Rais wa DRC Félix Tshisekedi aahidi kurejesha amani mashariki mwa nchi",
+                continent: "africa",
+                excerpt: "Rais Félix Tshisekedi ameahidi kurejesha amani katika mikoa ya mashariki ya nchi inayokabiliwa na migogoro...",
+                image: "https://images.unsplash.com/photo-1546198633-2c6d5f8f5c8a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.presidence.cd",
+                sourceName: "Presidence RDC",
+                time: "Dakika 5 zilizopita"
+            },
+            {
+                title: "Uchaguzi wa Marekani 2025: Trump ashindana na Harris - Juni 2025",
+                continent: "americas",
+                excerpt: "Uchaguzi wa Marekani 2025 umeanza kwa kasi na Donald Trump akishindana na Kamala Harris kwa nafasi ya urais...",
+                image: "https://images.unsplash.com/photo-1550099747-6e4b47b1db78?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.whitehouse.gov",
+                sourceName: "White House",
+                time: "Dakika 10 zilizopita"
+            },
+            {
+                title: "China yazindua mpango mpya wa kiuchumi wa miaka 10 - Juni 2025",
+                continent: "asia",
+                excerpt: "Serikali ya China imezindua mpango mpya wa kiuchumi wa miaka 10 unaolenga kuongeza ukuaji wa kiuchumi na teknolojia...",
+                image: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.gov.cn",
+                sourceName: "Gov China",
+                time: "Dakika 15 zilizopita"
+            },
+            {
+                title: "Rusia na Ukraine zanaanza mazungumzo ya amani - Juni 2025",
+                continent: "europe",
+                excerpt: "Rusia na Ukraine zimeanza mazungumzo mapya ya amani chini ya uongozi wa Umoja wa Mataifa...",
+                image: "https://images.unsplash.com/photo-1593115057322-e94b77572f20?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.kremlin.ru",
+                sourceName: "Kremlin",
+                time: "Dakika 20 zilizopita"
+            },
+            {
+                title: "Canada yapokea wakimbizi wapya kutoka Ukraine - Juni 2025",
+                continent: "americas",
+                excerpt: "Serikali ya Canada imepokea wakimbizi wapya 50,000 kutoka Ukraine katika mpango wake wa ukarimu...",
+                image: "https://images.unsplash.com/photo-1519832979-6fa011b87667?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.canada.ca",
+                sourceName: "Canada Gov",
+                time: "Dakika 25 zilizopita"
+            },
+            {
+                title: "Umoja wa Ulaya unakubaliana juu ya sera mpya ya nishati - Juni 2025",
+                continent: "europe",
+                excerpt: "Nchi wanachama wa Umoja wa Ulaya wamekubaliana juu ya sera mpya ya nishati yenye lengo la kupunguza utegemezi wa nishati...",
+                image: "https://images.unsplash.com/photo-1513326738677-b964603b136d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.europa.eu",
+                sourceName: "EU",
+                time: "Dakika 30 zilizopita"
+            },
+            {
+                title: "Australia yaanza mpango mpya wa mazingira - Juni 2025",
+                continent: "oceania",
+                excerpt: "Serikali ya Australia imezindua mpango mpya wa mazingira unaolenga kupunguza athari za mabadiliko ya tabianchi...",
+                image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.australia.gov.au",
+                sourceName: "Australia Gov",
+                time: "Dakika 35 zilizopita"
+            },
+            {
+                title: "Japan yabadilisha sera ya kigeni - Juni 2025",
+                continent: "asia",
+                excerpt: "Serikali ya Japan imebadilisha sera yake ya kigeni kwa kuzingatia mabadiliko ya kisiasa kimataifa...",
+                image: "https://images.unsplash.com/photo-1540957903334-5b5be0079590?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.japan.go.jp",
+                sourceName: "Japan Gov",
+                time: "Dakika 40 zilizopita"
+            },
+            {
+                title: "Brazil yaanza mpango mpya wa mazingira - Juni 2025",
+                continent: "americas",
+                excerpt: "Brazil imezindua mpango mpya wa kulinda misitu ya Amazon na kupunguza athari za mabadiliko ya tabianchi...",
+                image: "https://images.unsplash.com/photo-1483729558449-99ef09a8c325?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.gov.br",
+                sourceName: "Brazil Gov",
+                time: "Dakika 45 zilizopita"
+            },
+            {
+                title: "Uchaguzi wa Ghana: NPP na NDC wanaongoza - Juni 2025",
+                continent: "africa",
+                excerpt: "Uchaguzi wa Ghana umeanza na chama cha NPP na NDC kukiwa na nafasi kubwa za kushinda katika kura za awali...",
+                image: "https://images.unsplash.com/photo-1580130379624-3a069adbffc5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.ghana.gov.gh",
+                sourceName: "Ghana Gov",
+                time: "Dakika 50 zilizopita"
+            },
+            {
+                title: "Tanzania yaanza kampeni za uchaguzi mkuu - Juni 2025",
+                continent: "africa",
+                excerpt: "Kampeni za uchaguzi mkuu Tanzania zimeanza rasmi na vyama vya siasa vikianza kuwafikia wapiga kura nchini kote...",
+                image: "https://images.unsplash.com/photo-1550099747-6e4b47b1db78?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.necta.go.tz",
+                sourceName: "NECTA",
+                time: "Dakika 55 zilizopita"
+            }
+        ];
+
+        // Breaking politics news
+        const breakingNews = [
+            "Rais Samia Suluhu Hassan atangaza badiliko la waziri mkuu - Juni 2025",
+            "Uchaguzi wa DRC: Félix Tshisekedi ashinda kwa kura nyingi - Juni 2025",
+            "Uchaguzi wa Marekani 2025: Trump ashindana na Harris - Juni 2025",
+            "China yazindua mpango mpya wa kiuchumi wa miaka 10 - Juni 2025",
+            "Rusia na Ukraine zanaanza mazungumzo ya amani - Juni 2025"
+        ];
+
+        // Function to load politics articles
+        function loadPolitics(filter = 'all') {
+            const politicsGrid = document.getElementById('politics-grid');
+            politicsGrid.innerHTML = '';
+
+            const filteredPolitics = filter === 'all' ? politicsData : politicsData.filter(item => item.continent === filter);
+
+            filteredPolitics.forEach((item, index) => {
+                const politicsCard = document.createElement('article');
+                politicsCard.className = 'politics-card';
+                politicsCard.setAttribute('data-continent', item.continent);
+                
+                politicsCard.innerHTML = `
+                    <img src="${item.image}" alt="${item.title}" class="politics-image">
+                    <div class="politics-content">
+                        <span class="politics-continent ${item.continent}">${item.continent.toUpperCase()}</span>
+                        <h2 class="politics-title">${item.title}</h2>
+                        <div class="politics-meta">
+                            <span><i class="far fa-clock"></i> ${item.time}</span>
+                            <span><i class="far fa-eye"></i> ${Math.floor(Math.random() * 5000) + 1000}</span>
+                            <span class="source-badge">${item.sourceName}</span>
+                        </div>
+                        <p class="politics-excerpt">${item.excerpt}</p>
+                        <a href="${item.source}" class="read-more" target="_blank">Soma Zaidi <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                `;
+                
+                politicsGrid.appendChild(politicsCard);
+            });
+        }
+
+        // Function to update breaking news
+        function updateBreakingNews() {
+            const randomIndex = Math.floor(Math.random() * breakingNews.length);
+            document.getElementById('breaking-text').textContent = breakingNews[randomIndex];
+        }
+
+        // Function to show update notification
+        function showUpdateNotification() {
+            const notification = document.getElementById('update-notification');
+            notification.style.display = 'block';
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 5000);
+        }
+
+        // Function to simulate auto-update (every 60 seconds)
+        function autoUpdatePolitics() {
+            // Show loading spinner
+            document.getElementById('loading-spinner').style.display = 'block';
+            
+            // Simulate API call delay
+            setTimeout(() => {
+                // Simulate adding new politics news
+                const continents = ["africa", "europe", "asia", "americas", "oceania"];
+                const continentNames = {
+                    "africa": "Afrika",
+                    "europe": "Ulaya", 
+                    "asia": "Asia",
+                    "americas": "Marekani",
+                    "oceania": "Australia"
+                };
+                
+                const randomContinent = continents[Math.floor(Math.random() * continents.length)];
+                
+                const newItem = {
+                    title: `Habari Mpya kutoka ${continentNames[randomContinent]} - ${new Date().toLocaleTimeString('sw-TZ')}`,
+                    continent: randomContinent,
+                    excerpt: "Habari mpya za siasa zimewasili kutoka chanzo chetu cha uhakika. Soma zaidi kwa kubofya kiungo hapa chini...",
+                    image: "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                    source: "https://www.bbc.com/swahili",
+                    sourceName: "BBC Swahili",
+                    time: "Sasa hivi"
+                };
+                
+                politicsData.unshift(newItem);
+                loadPolitics(document.querySelector('.filter-btn.active').getAttribute('data-filter'));
+                updateBreakingNews();
+                showUpdateNotification();
+                
+                // Hide loading spinner
+                document.getElementById('loading-spinner').style.display = 'none';
+            }, 1500);
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load initial politics articles
+            loadPolitics();
+
+            // Set up filter buttons
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    loadPolitics(this.getAttribute('data-filter'));
+                });
+            });
+
+            // Set up load more button
+            document.getElementById('load-more-btn').addEventListener('click', function() {
+                // Simulate loading more politics news
+                autoUpdatePolitics();
+            });
+
+            // Set up auto-update every 60 seconds
+            setInterval(autoUpdatePolitics, 60000); // 60 seconds
+
+            // Update breaking news every 30 seconds
+            setInterval(updateBreakingNews, 30000); // 30 seconds
+
+            // Initial breaking news update
+            updateBreakingNews();
+        });
+
+        // Filter functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const politicsCards = document.querySelectorAll('.politics-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+
+                    const filterValue = this.getAttribute('data-filter');
+
+                    politicsCards.forEach(card => {
+                        if (filterValue === 'all' || card.getAttribute('data-continent') === filterValue) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

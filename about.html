@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Joshua Media</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #e63946;
+            --secondary: #1d3557;
+            --accent: #f1faee;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --text: #333333;
+            --gradient: linear-gradient(135deg, #040830, #08043b);
+        }
+
+        body {
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header and Navigation */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .logo i {
+            color: var(--accent);
+            margin-right: 12px;
+            font-size: 2.2rem;
+        }
+
+        .logo span {
+            color: var(--accent);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+            position: relative;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0.7rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::before {
+            width: 100%;
+        }
+
+        nav ul li a i {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            transition: transform 0.3s ease;
+        }
+
+        nav ul li a:hover i {
+            transform: translateY(-3px);
+        }
+
+        nav ul li a:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .about-hero {
+            background: linear-gradient(rgba(29, 53, 87, 0.85), rgba(29, 53, 87, 0.9)), url('https://images.unsplash.com/photo-1585829365295-ab7cd400c167?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(transparent, var(--light));
+        }
+
+        .about-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .about-hero p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+        }
+
+        /* About Content */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .profile-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .profile-image {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--primary);
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .profile-name {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .profile-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.3rem;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .bio-section {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            color: var(--secondary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .section-title i {
+            margin-right: 12px;
+            color: var(--primary);
+        }
+
+        .bio-text {
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .bio-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Skills Section */
+        .skills-section {
+            margin-bottom: 4rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .skill-description {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Portfolio Section */
+        .portfolio-section {
+            margin-bottom: 4rem;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .portfolio-item {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .portfolio-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .portfolio-content {
+            padding: 1.5rem;
+        }
+
+        .portfolio-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--secondary);
+        }
+
+        .portfolio-description {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--gradient);
+            padding: 4rem 2rem;
+            border-radius: 16px;
+            margin: 4rem 0;
+            color: white;
+            box-shadow: 0 10px 30px rgba(29, 53, 87, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-info h2, .contact-form h2 {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info h2 i, .contact-form h2 i {
+            margin-right: 12px;
+            color: var(--accent);
+        }
+
+        .contact-details {
+            list-style: none;
+        }
+
+        .contact-details li {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-details i {
+            margin-right: 15px;
+            font-size: 1.2rem;
+            width: 30px;
+            color: var(--accent);
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .contact-form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            background: var(--accent);
+            color: var(--secondary);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .contact-form button:hover {
+            background: white;
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.8rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            font-size: 1.4rem;
+        }
+
+        .footer-section h3 i {
+            margin-right: 12px;
+            color: var(--primary);
+        }
+
+        .footer-section p {
+            color: #ccc;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section ul li a i {
+            margin-right: 10px;
+            width: 20px;
+            color: var(--primary);
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .social-icons {
+            display: flex;
+            margin-top: 1.5rem;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 12px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 1.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0.5rem;
+            }
+
+            .about-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-hero p {
+                font-size: 1.2rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-hero {
+                padding: 4rem 0;
+            }
+            
+            .about-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .profile-image {
+                width: 250px;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header and Navigation -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-newspaper"></i>
+                Joshua<span>Media</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="news.html"><i class="fas fa-newspaper"></i> News</a></li>
+                    <li><a href="sports.html"><i class="fas fa-futbol"></i> Sports</a></li>
+                    <li><a href="entertainment.html"><i class="fas fa-film"></i> Entertainment</a></li>
+                    <li><a href="business.html"><i class="fas fa-chart-line"></i> Business</a></li>
+                    <li><a href="science.html"><i class="fas fa-flask"></i> Science</a></li>
+                    <li><a href="politics.html"><i class="fas fa-landmark"></i> Politics</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> About Me</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div class="container">
+            <h1>About Joshua Media</h1>
+            <p>Learn More About the Founder of Joshua Media and His Journey of Empowerment Through Education</p>
+        </div>
+    </section>
+
+    <!-- About Content -->
+    <div class="container">
+        <div class="about-content">
+            <div class="profile-section">
+                <img src="1a.jpg" alt="Joshua" class="profile-image">
+                <h2 class="profile-name">Heritier Ilunga </h2>
+                <p class="profile-title">The Founder of Joshua Media</p>
+                <p>Expert in: Graphic Design, Programming, Coding & Journalism</p>
+                
+                <div class="social-links">
+                    <a href="https://www.facebook.com/alphonse.nzese.9" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://x.com/Heritierilun?s=09" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com/heritier_ilungaa?igsh=MXdidHVvazFvcGpsag==" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://whatsapp.com/dl/" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.pinterest.com/" target="_blank"><i class="fab fa-pinterest"></i></a>
+                    <a href="mailto:nzesetz147@gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+            
+            <div class="bio-section">
+                <h2 class="section-title"><i class="fas fa-user"></i> ABOUT ME</h2>
+                <div class="bio-text">
+                    <p><span class="highlight">Heritier Ilunga</span> A dedicated and hardworking expert with skills in… <span class="highlight">A dedicated and hardworking expert with skills in graphic design, programming, coding, and journalism.</span>. His journey to acquiring these skills was not ordinary – he paved his own way through self-directed learning using the Coursera app, pushing boundaries to gain deep knowledge and practical experience in every field.</p>
+                    
+                    <p>Through hard work and dedication, he created "Joshua Media," a professional platform designed to inform, educate, and inspire people. It is a space for learners, creators, tech enthusiasts, and anyone seeking reliable information and digital empowerment.</p>
+                    
+                    <h3 style="margin: 1.5rem 0 1rem; color: var(--secondary);">THANKS AND EXCITEMENT</h3>
+                    
+                    <p>We sincerely thank everyone who has been the foundation of this journey — students, followers, and everyone contributing to this movement. The story of Joshua is proof that persistence, hunger for knowledge, and determination can bring about great change — no matter your background..</p>
+                    
+                    <p>For all visitors of Joshua Media:<br>
+                    <span class="highlight">Welcome to a space of growth, truth, and innovation.</span>.Here, you learn, connect, and empower yourself.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Skills Section -->
+        <section class="skills-section">
+            <h2 class="section-title"><i class="fas fa-cogs"></i> My Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3 class="skill-title">Graphic Design</h3>
+                    <p class="skill-description">Creating attractive and modern designs for advertisements, websites, and promotional materials.</p>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="skill-title">Programming</h3>
+                    <p class="skill-description">Development of software and applications using various programming languages such as JavaScript, Python, and PHP.</p>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3 class="skill-title">Coding</h3>
+                    <p class="skill-description">Writing computer code for various purposes, including the development of websites and software.</p>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <h3 class="skill-title">Journalism</h3>
+                    <p class="skill-description">Writing accurate, reliable, and engaging news for Joshua Media’s audience.</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+
+                    </div>
+                    <h3 class="skill-title">Teacher</h3>
+                    <p class="skill-description">I'm a teacher of Mthematics,Chamestry,Phisics and Biology that i teach student for free.</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        
+
+                    </div>
+                    <h3 class="skill-title">UN Volunteer</h3>
+                    <p class="skill-description">I've been selected for an Agenda 2063 in Power Spaces with agenda 2063 Academy.this has taken me almost 12 week on Contributing to this agenda for Africa we want in 2063 development.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Portfolio Section -->
+        <section class="portfolio-section">
+            <h2 class="section-title"><i class="fas fa-briefcase"></i> Some of My Projects</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <img src="father3.jpg" alt="Graphic Design Work" class="portfolio-image">
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">Graphic Design</h3>
+                        <p class="portfolio-description">Designing advertisements, banners,Logo,Youtube Banner,Business Cards,Flyers desogn,Picture Editing& Retouching and branding materials for companies and individuals.</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <img src="F 2.jpg" alt="Web Development" class="portfolio-image">
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">Website Development</h3>
+                        <p class="portfolio-description">Creation of modern and attractive websites for various business and social purposes.</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <img src="FARA 12.jpg" alt="Journalism Work" class="portfolio-image">
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">News writing tasks</h3>
+                        <p class="portfolio-description">Writing various news articles for the Joshua Media website and other media outlets.</p>
+                    </div>
+                    </div>
+                <div class="portfolio-item">
+                    <img src="CHACHA EVENTS.jpg" alt="Church Poster" class="portfolio-image">
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">Church poster</h3>
+                        <p class="portfolio-description">This is a post of social media where a customer was required to make it.</p>
+                    </div>
+                    </div>
+                <div class="portfolio-item">
+                    <img src="Retouch.jpg" alt="Picture Editing" class="portfolio-image">
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">Picture Editing</h3>
+                        <p class="portfolio-description">This is a post of social media where a customer was required to make it.</p>
+                    </div>
+                    </div>
+                <div class="portfolio-item">
+                    <img src="voda foune.jpg" alt="Picture Editing" class="portfolio-image">
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">Picture Editing</h3>
+                        <p class="portfolio-description">This is a post of social media where a customer was required to make it.</p>
+                    </div>
+                    </div>
+                    <div class="portfolio-item">
+                    <img src="1ac.jpg" alt="Design for Muslim" class="portfolio-image">
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">A design for Muslim</h3>
+                        <p class="portfolio-description">This is a post of social media where a customer was required to make it.</p>
+                    </div>
+                    </div>
+                    <div class="portfolio-item">
+                    <img src="farmers.jpg" alt="Design for Muslim" class="portfolio-image">
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">Farmers Day</h3>
+                        <p class="portfolio-description">This is a post of social media where a customer was required to make it.</p>
+                    </div>
+                    </div>
+                    <div class="portfolio-item">
+                    <img src="Joshua post.jpg" alt="Design for Muslim" class="portfolio-image">
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">What Joshua Does</h3>
+                        <p class="portfolio-description">This is a the activities that Joshua Media provides.</p>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <section class="contact-section">
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h2><i class="fas fa-address-book"></i> Contact Me</h2>
+                    <ul class="contact-details">
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Phone:</strong><br>
+                                +255 757 539 470
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email:</strong><br>
+                                nzesetz147@gmail.com
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Location:</strong><br>
+                                S.L.P 1234, Nyarugusu Camp,<br>
+                                Village G1, Tanzania
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>Working Hours:</strong><br>
+                                Monday - Friday: 8:00 AM - 12:00 AM
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="contact-form">
+                    <h2><i class="fas fa-paper-plane"></i> Tuma Ujumbe</h2>
+                    <form action="https://formspree.io/f/xpwboqdz" method="POST">
+                        <input type="text" name="name" placeholder="Your Name" required>
+                        <input type="email" name="email" placeholder="Email Adress" required>
+                        <input type="text" name="subject" placeholder="Topic of the message" required>
+                        <textarea name="message" placeholder="Write your message here..." required></textarea>
+                        <button type="submit">Tuma Ujumbe <i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-info-circle"></i> About Joshua Media</h3>
+                    <p>Joshua Media is a news website focused on delivering up-to-date, reliable, and accurate information to our audience. We cover sports, politics, business, and entertainment.</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/alphonse.nzese.9" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://whatsapp.com/dl/" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://x.com/Heritierilun?s=09" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/heritier_ilungaa?igsh=MXdidHVvazFvcGpsag==" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://youtube.com/@nzesetz6485?si=0ZlOj6iCILskf2CZ" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-link"></i> Important Links</h3>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="news.html"><i class="fas fa-newspaper"></i> News</a></li>
+                        <li><a href="sports.html"><i class="fas fa-futbol"></i> Sports</a></li>
+                        <li><a href="entertainment.html"><i class="fas fa-film"></i> Enterrtainment</a></li>
+                        <li><a href="about.html"><i class="fas fa-info-circle"></i> About Me</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-address-book"></i> contact Me</h3>
+                    <ul>
+                        <li><a href="tel:+255757539470"><i class="fas fa-phone"></i> +255 757 539 470</a></li>
+                        <li><a href="mailto:nzesetz147@gmail.com"><i class="fas fa-envelope"></i> nzesetz147@gmail.com</a></li>
+                        <li><a href="https://maps.app.goo.gl/Z6yLUuwQZXzeqY3z6" target="_blank"><i class="fas fa-map-marker-alt"></i> S.L.P 1234, Nyarugusu Camp</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Monday - Friday: 8:00 AM - 12:00 AM</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Joshua Media.All rights reserved. |This website was made with love by JoshuaMedia..</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

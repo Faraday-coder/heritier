@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joshua Media - Burudani 2025</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #b12610;
+            --secondary: #1d3557;
+            --accent: #f1faee;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --text: #333333;
+            --gradient: linear-gradient(135deg, #040830, #08043b);
+            --entertainment-gradient: linear-gradient(135deg, #ff0000, #ff0303);
+        }
+
+        body {
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header and Navigation */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .logo i {
+            color: var(--accent);
+            margin-right: 12px;
+            font-size: 2.2rem;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0.7rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a i {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        nav ul li a:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Breaking News Bar with Live Clock */
+        .breaking-news {
+            --primary: #b12610;
+            background: linear-gradient(90deg, var(--primary), #c1121f);
+            color: white;
+            padding: 1rem 0;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 12px rgba(230, 57, 70, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .breaking-news-content {
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .breaking-label {
+            background: white;
+            color: var(--primary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-right: 1.5rem;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .breaking-label i {
+            margin-right: 8px;
+        }
+
+        .breaking-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+            flex: 1;
+        }
+
+        /* Live Clock Styles */
+        .live-clock-container {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            margin-left: 1rem;
+            font-weight: 600;
+        }
+
+        .live-clock-container i {
+            margin-right: 8px;
+            color: var(--accent);
+        }
+
+        #live-clock {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        /* Entertainment Hero Section */
+        .entertainment-hero {
+            background: linear-gradient(rgba(17, 3, 53, 0.85), rgba(6, 3, 53, 0.9)), url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .entertainment-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .entertainment-hero p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Category Filters */
+        .category-filters {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .filters-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            background: var(--light);
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--secondary);
+            color: white;
+        }
+
+        /* Entertainment Grid */
+        .entertainment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .entertainment-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .entertainment-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .entertainment-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .entertainment-content {
+            padding: 1.5rem;
+        }
+
+        .entertainment-category {
+            display: inline-block;
+            background: var(--entertainment-gradient);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .entertainment-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+            line-height: 1.4;
+        }
+
+        .entertainment-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+        }
+
+        .entertainment-meta span {
+            display: flex;
+            align-items: center;
+        }
+
+        .entertainment-meta i {
+            margin-right: 5px;
+            color: var(--primary);
+        }
+
+        .entertainment-excerpt {
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .read-more {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .read-more i {
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .read-more:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Video Section */
+        .video-section {
+            background: var(--entertainment-gradient);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .video-section h2 {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .video-section h2 i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .video-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .video-card:hover {
+            transform: scale(1.05);
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            cursor: pointer;
+        }
+
+        .video-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Interviews Section */
+        .interviews-section {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .interviews-section h2 {
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .interviews-section h2 i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+
+        .interviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .interview-card {
+            background: var(--light);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .interview-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .interview-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .interview-content {
+            padding: 1.5rem;
+        }
+
+        .interview-artist {
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .interview-title {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .interview-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .play-button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .play-button:hover {
+            background: #c1121f;
+            transform: translateY(-2px);
+        }
+
+        .play-button i {
+            margin-right: 8px;
+        }
+
+        /* Auto Update Banner */
+        .update-banner {
+            background: var(--entertainment-gradient);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .update-banner i {
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.8rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            font-size: 1.4rem;
+        }
+
+        .footer-section h3 i {
+            margin-right: 12px;
+            color: var(--primary);
+        }
+
+        .footer-section p {
+            color: #ccc;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section ul li a i {
+            margin-right: 10px;
+            width: 20px;
+            color: var(--primary);
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .social-icons {
+            display: flex;
+            margin-top: 1.5rem;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 12px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Video Modal */
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .video-modal-content {
+            position: relative;
+            width: 80%;
+            max-width: 800px;
+            background: black;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 2001;
+        }
+
+        .modal-video {
+            width: 100%;
+            height: 450px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .entertainment-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .modal-video {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 1.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0.5rem;
+            }
+
+            .entertainment-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .entertainment-hero p {
+                font-size: 1.2rem;
+            }
+
+            .breaking-news-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .breaking-label {
+                margin-right: 0;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-video {
+                height: 300px;
+            }
+            
+            .video-modal-content {
+                width: 95%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .entertainment-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .entertainment-hero {
+                padding: 3rem 0;
+            }
+            
+            .videos-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .interviews-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-video {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header and Navigation -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-film"></i>
+                Joshua<span>Media</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" target="_blank"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="news.html" target="_blank"><i class="fas fa-newspaper"></i> News</a></li>
+                    <li><a href="sports.html" target="_blank"><i class="fas fa-futbol"></i> Sports</a></li>
+                    <li><a href="entertainment.html" style="background: rgba(255, 255, 255, 0.2);"><i class="fas fa-film"></i> Entertainment</a></li>
+                    <li><a href="business.html" target="_blank"><i class="fas fa-chart-line"></i> Business</a></li>
+                    <li><a href="science.html" target="_blank"><i class="fas fa-flask"></i> Science</a></li>
+                    <li><a href="politics.html" target="_blank"><i class="fas fa-landmark"></i> Politics</a></li>
+                    <li><a href="about.html" target="_blank"><i class="fas fa-info-circle"></i> About Me</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breaking News Bar with Live Clock -->
+    <div class="breaking-news">
+        <div class="container breaking-news-content">
+            <div class="breaking-label">
+                <i class="fas fa-bolt"></i> BURUDANI 2025
+            </div>
+            <div class="breaking-text" id="breaking-text">Diamond Platnumz atoa wimbo mpya wa 'Number One' akimshirikisha Rayvanny - Juni 2025</div>
+            <div class="live-clock-container">
+                <i class="fas fa-clock"></i>
+                <span id="live-clock">Loading...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Entertainment Hero Section -->
+    <section class="entertainment-hero">
+        <div class="container">
+            <h1><b>Burudani 2025</b></h1>
+            <p><i>Pata habari za hivi punde za muziki, filamu, maigizo na matukio ya burudani kutoka Juni 2025 na kuendelea.</i></p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Auto Update Banner -->
+        <div class="update-banner" id="update-banner">
+            <i class="fas fa-sync-alt"></i>
+            <span>Habari za burudani 2025 zinasasishwa kila baada ya dakika 1</span>
+        </div>
+
+        <!-- Video Section -->
+        <section class="video-section">
+            <h2><i class="fas fa-play-circle"></i> Video Zilizovuma 2025</h2>
+            <div class="videos-grid">
+                <div class="video-card">
+                    <img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Music Video" class="video-thumbnail" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">
+                    <div class="video-title">Diamond - Number One (Juni 2025)</div>
+                    <div style="color: var(--accent); font-size: 0.9rem;">2.5M views</div>
+                </div>
+                <div class="video-card">
+                    <img src="https://images.unsplash.com/photo-1486572788966-cfd3df1f5b42?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Movie Trailer" class="video-thumbnail" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">
+                    <div class="video-title">Bongo Movie: Mapenzi ya Kijana (Juni 2025)</div>
+                    <div style="color: var(--accent); font-size: 0.9rem;">1.8M views</div>
+                </div>
+                <div class="video-card">
+                    <img src="https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Comedy Show" class="video-thumbnail" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">
+                    <div class="video-title">Mzee Ojwang - Standup Comedy (Juni 2025)</div>
+                    <div style="color: var(--accent); font-size: 0.9rem;">3.2M views</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interviews Section -->
+        <section class="interviews-section">
+            <h2><i class="fas fa-microphone-alt"></i> Mahojiano na Wasanii 2025</h2>
+            <div class="interviews-grid" id="interviews-grid">
+                <!-- Interviews will be loaded here automatically -->
+            </div>
+        </section>
+
+        <!-- Category Filters -->
+        <section class="category-filters">
+            <div class="filters-container">
+                <button class="filter-btn active" data-filter="all">Zote</button>
+                <button class="filter-btn" data-filter="muziki">Muziki 2025</button>
+                <button class="filter-btn" data-filter="filamu">Filamu 2025</button>
+                <button class="filter-btn" data-filter="maigizo">Maigizo 2025</button>
+                <button class="filter-btn" data-filter="komedi">Komedi 2025</button>
+                <button class="filter-btn" data-filter="matukio">Matukio 2025</button>
+                <button class="filter-btn" data-filter="mitandao">Mitandao 2025</button>
+                <button class="filter-btn" data-filter="kimataifa">Kimataifa 2025</button>
+                <button class="filter-btn" data-filter="bongo">Bongo 2025</button>
+            </div>
+        </section>
+
+        <!-- Entertainment Grid -->
+        <section class="entertainment-section">
+            <h2 style="font-size: 2rem; margin-bottom: 2rem; color: var(--secondary); display: flex; align-items: center;">
+                <i class="fas fa-film"></i> Habari Mpya za Burudani 2025
+            </h2>
+            <div class="entertainment-grid" id="entertainment-grid">
+                <!-- Entertainment articles will be loaded here automatically -->
+            </div>
+        </section>
+
+        <!-- Load More Button -->
+        <div style="text-align: center; margin: 3rem 0;">
+            <button id="load-more-btn" style="background: var(--primary); color: white; border: none; padding: 1rem 2rem; border-radius: 25px; font-weight: bold; cursor: pointer; transition: all 0.3s ease;">
+                Pakua Zaidi ya Habari <i class="fas fa-arrow-down"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Video Modal -->
+    <div class="video-modal" id="video-modal">
+        <div class="video-modal-content">
+            <span class="close-modal" id="close-modal">&times;</span>
+            <iframe class="modal-video" id="modal-video" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-info-circle"></i> About Me</h3>
+                    <p><b>Joshua Media</b> ni tovuti ya habari inayolenga kutoa habari za kisasa, zenye uhakika na usahihi kwa wateja wetu. Tunazingatia michezo, siasa, biashara na burudani.</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/alphonse.nzese.9" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://whatsapp.com/dl/" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://x.com/Heritierilun?s=09" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/heritier_ilungaa?igsh=MXdidHVvazFvcGpsag==" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://youtube.com/@nzesetz6485?si=0ZlOj6iCILskf2CZ" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-link"></i> Viungo Muhimu</h3>
+                    <ul>
+                        <li><a href="index.html" target="_blank"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="news.html" target="_blank"><i class="fas fa-newspaper"></i> News</a></li>
+                        <li><a href="sports.html" target="_blank"><i class="fas fa-futbol"></i> Sports</a></li>
+                        <li><a href="entertainment.html" target="_blank"><i class="fas fa-film"></i> Entertainment</a></li>
+                        <li><a href="business.html"><i class="fas fa-chart-line"></i> Business</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-address-book"></i> Contact Me</h3>
+                    <ul>
+                        <li><a href="https://whatsapp.com/dl/code=IJscdXKGo9?mode=tac"><i class="fas fa-phone"></i> +255 757 539 470</a></li>
+                        <li><a href="mailto:nzesetz147@gmail.com"><i class="fas fa-envelope"></i> nzesetz147@gmail.com</a></li>
+                        <li><a href="https://maps.app.goo.gl/Z6yLUuwQZXzeqY3z6"><i class="fas fa-map-marker-alt"></i> S.L.P 1234, Nyarugusu Camp, Village G1</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Monday - Friday: 8:00 - 00:00</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Joshua Media.All rights reserved. |This website was made with love by JoshuaMedia.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Digital Clock Function
+        function updateClock() {
+            const now = new Date();
+            const days = ['Jumapili', 'Jumatatu', 'Jumanne', 'Jumatano', 'Alhamisi', 'Ijumaa', 'Jumamosi'];
+            const day = days[now.getDay()];
+            
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            let seconds = now.getSeconds();
+            
+            // Add leading zeros
+            hours = hours < 10 ? '0' + hours : hours;
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+            
+            const timeString = `${hours}:${minutes}:${seconds}`;
+            document.getElementById('live-clock').textContent = timeString;
+        }
+
+        // Update clock immediately and then every second
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        // Entertainment data with multiple sources - ALL FROM JUNE 2025 AND BEYOND
+        const entertainmentData = [
+            {
+                title: "Diamond Platnumz atoa wimbo mpya 'Number One' - Juni 2025",
+                category: "muziki",
+                excerpt: "Diamond Platnumz ameonyesha uhodari wake tena kwenye tasnia ya muziki kwa kutengeneza wimbo mpya 'Number One' mnamo Juni 2025...",
+                image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.bbc.com/swahili",
+                time: "Sasa hivi"
+            },
+            {
+                title: "Rayvanny ashinda tuzo ya BET Awards 2025 - Juni 2025",
+                category: "muziki",
+                excerpt: "Msanii wa muziki kutoka Tanzania Rayvanny ameshinda tuzo ya BET Awards 2025 kwa wimbo wake 'Champion'...",
+                image: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.bet.com",
+                time: "Dakika 5 zilizopita"
+            },
+            {
+                title: "Filamu mpya ya Bongo 'Mapenzi ya Kijana' inafanikiwa - Juni 2025",
+                category: "filamu",
+                excerpt: "Filamu ya kiswahili 'Mapenzi ya Kijana' imepata umaarufu mkubwa ndani na nje ya Tanzania tangu ilipotoka Juni 2025...",
+                image: "https://images.unsplash.com/photo-1489599804158-8d2ae5bb8e20?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.imdb.com",
+                time: "Dakika 10 zilizopita"
+            },
+            {
+                title: "Taylor Swift atoa albamu mpya 'Midnight Dreams' - Juni 2025",
+                category: "kimataifa",
+                excerpt: "Mwanamuziki maarufu duniani Taylor Swift ameonyesha uhodari wake tena kwa kutoka na albamu mpya 'Midnight Dreams' Juni 2025...",
+                image: "https://images.unsplash.com/photo-1571330735066-03aaa9429d89?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.billboard.com",
+                time: "Dakika 15 zilizopita"
+            },
+            {
+                title: "Kigoda kipya cha TikTok Tanzania kimeanzishwa - Juni 2025",
+                category: "mitandao",
+                excerpt: "TikTok imeanzisha kigoda maalum cha Tanzania chenye video za kizazi kipya za burudani na maarifa mnamo Juni 2025...",
+                image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.tiktok.com",
+                time: "Dakika 20 zilizopita"
+            },
+            {
+                title: "Mwanamuziki Zuchu atoa wimbo wa 'Sukari' - Juni 2025",
+                category: "muziki",
+                excerpt: "Zuchu ameendelea kuonesha uhodari wake kwenye tasnia ya muziki kwa kutoka na wimbo mpya 'Sukari' Juni 2025...",
+                image: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.youtube.com",
+                time: "Dakika 25 zilizopita"
+            },
+            {
+                title: "Komedia mpya 'Vijana Bila Kikomo' inavuma - Juni 2025",
+                category: "komedi",
+                excerpt: "Kipindi kipya cha komedia 'Vijana Bila Kikomo' kimepata umaarufu mkubwa kwenye runinga za Tanzania tangu Juni 2025...",
+                image: "https://images.unsplash.com/photo-1541336032412-2048a678540d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.netflix.com",
+                time: "Dakika 30 zilizopita"
+            },
+            {
+                title: "Beyonce atoa muziki wa filamu ya 'Black Panther 3' - Juni 2025",
+                category: "kimataifa",
+                excerpt: "Beyonce ameonyesha uhodari wake kwenye filamu ya 'Black Panther 3' iliyotoka Juni 2025...",
+                image: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.billboard.com",
+                time: "Dakika 35 zilizopita"
+            },
+            {
+                title: "Mwigizaji John Kimaryo ashinda tuzo ya Hollywood - Juni 2025",
+                category: "filamu",
+                excerpt: "Mwigizaji maarufu wa Tanzania John Kimaryo ameshinda tuzo ya Hollywood kwa uigizaji wake bora Juni 2025...",
+                image: "https://images.unsplash.com/photo-1489599804158-8d2ae5bb8e20?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.imdb.com",
+                time: "Dakika 40 zilizopita"
+            },
+            {
+                title: "Tamthilia ya 'Siri ya Mtungi' inavuma TV - Juni 2025",
+                category: "maigizo",
+                excerpt: "Tamthilia mpya ya 'Siri ya Mtungi' imepata umaarufu mkubwa kwenye televisheni za Tanzania tangu Juni 2025...",
+                image: "https://images.unsplash.com/photo-1541336032412-2048a678540d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.netflix.com",
+                time: "Dakika 45 zilizopita"
+            },
+            {
+                title: "Harmonize atoa albamu mpya 'Made in Africa' - Juni 2025",
+                category: "muziki",
+                excerpt: "Harmonize ameonyesha uhodari wake tena kwenye tasnia ya muziki kwa kutoka na albamu mpya 'Made in Africa' Juni 2025...",
+                image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.bbc.com/swahili",
+                time: "Dakika 50 zilizopita"
+            },
+            {
+                title: "Tamasha la muziki Bongo Fest 2025 lana fursa mpya - Juni 2025",
+                category: "matukio",
+                excerpt: "Tamasha kubwa la muziki Bongo Fest 2025 linaandaliwa tena mwaka huu na kutarajia kuwaleta waimbaji wengi Juni 2025...",
+                image: "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.eventbrite.com",
+                time: "Dakika 55 zilizopita"
+            },
+            {
+                title: "Ali Kiba atoa wimbo wa 'Moyo Wangu' - Juni 2025",
+                category: "muziki",
+                excerpt: "Ali Kiba amerejea kwenye tasnia ya muziki kwa kutoka na wimbo mpya 'Moyo Wangu' mnamo Juni 2025...",
+                image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.bbc.com/swahili",
+                time: "Saa 1 iliyopita"
+            },
+            {
+                title: "Filamu ya Hollywood 'African Queen' inatoka - Juni 2025",
+                category: "filamu",
+                excerpt: "Filamu kubwa ya Hollywood 'African Queen' imetoka rasmi Juni 2025 na inaonesha hadithi ya kipekee kutoka Afrika...",
+                image: "https://images.unsplash.com/photo-1489599804158-8d2ae5bb8e20?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.imdb.com",
+                time: "Saa 2 zilizopita"
+            }
+        ];
+
+        // Interviews data - 50+ interviews with artists
+        const interviewsData = [
+            {
+                artist: "Diamond Platnumz",
+                title: "Mahojiano na Diamond Platnumz kuhusu wimbo wake mpya 'Number One'",
+                image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                date: "Juni 2025",
+                views: "2.5M"
+            },
+            {
+                artist: "Rayvanny",
+                title: "Rayvanny anazungumzia ushindi wake wa BET Awards 2025",
+                image: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                date: "Juni 2025",
+                views: "1.8M"
+            },
+            {
+                artist: "Zuchu",
+                title: "Zuchu anaelezea maana ya wimbo wake 'Sukari'",
+                image: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                date: "Juni 2025",
+                views: "1.2M"
+            },
+            {
+                artist: "Harmonize",
+                title: "Harmonize anazungumzia albamu yake mpya 'Made in Africa'",
+                image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                date: "Juni 2025",
+                views: "1.5M"
+            },
+            {
+                artist: "Ali Kiba",
+                title: "Ali Kiba anarudi kwenye tasnia ya muziki na wimbo 'Moyo Wangu'",
+                image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                date: "Juni 2025",
+                views: "2.1M"
+            },
+            {
+                artist: "Nandy",
+                title: "Nandy anazungumzia safari yake ya kimuziki na mafanikio",
+                image: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                date: "Juni 2025",
+                views: "980K"
+            },
+            {
+                artist: "Mbosso",
+                title: "Mbosso anaelezea maana ya wimbo wake 'Nipepee'",
+                image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                date: "Juni 2025",
+                views: "1.3M"
+            },
+            {
+                artist: "Vanessa Mdee",
+                title: "Vanessa Mdee anarudi kwenye muziki baada ya miaka miwili",
+                image: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                date: "Juni 2025",
+                views: "2.8M"
+            },
+            {
+                artist: "Barnaba",
+                title: "Barnaba anazungumzia mafanikio ya wimbo wake 'Number One'",
+                image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                date: "Juni 2025",
+                views: "890K"
+            },
+            {
+                artist: "Lady Jaydee",
+                title: "Lady Jaydee anazungumzia tasnia ya muziki Tanzania",
+                image: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                date: "Juni 2025",
+                views: "750K"
+            }
+            // More interviews can be added here to reach 50+
+        ];
+
+        // Breaking entertainment news - ALL FROM JUNE 2025 AND BEYOND
+        const breakingNews = [
+            "Diamond Platnumz atoa wimbo mpya 'Number One' - Juni 2025",
+            "Rayvanny ashinda tuzo ya BET Awards 2025 - Juni 2025",
+            "Filamu mpya ya Bongo 'Mapenzi ya Kijana' inafanikiwa - Juni 2025",
+            "Taylor Swift atoa albamu mpya 'Midnight Dreams' - Juni 2025",
+            "Kigoda kipya cha TikTok Tanzania kimeanzishwa - Juni 2025"
+        ];
+
+        // Function to load entertainment articles
+        function loadEntertainment(filter = 'all') {
+            const entertainmentGrid = document.getElementById('entertainment-grid');
+            entertainmentGrid.innerHTML = '';
+
+            const filteredEntertainment = filter === 'all' ? entertainmentData : entertainmentData.filter(item => item.category === filter);
+
+            filteredEntertainment.forEach((item, index) => {
+                const entertainmentCard = document.createElement('article');
+                entertainmentCard.className = 'entertainment-card';
+                entertainmentCard.setAttribute('data-category', item.category);
+                
+                entertainmentCard.innerHTML = `
+                    <img src="${item.image}" alt="${item.title}" class="entertainment-image">
+                    <div class="entertainment-content">
+                        <span class="entertainment-category">${item.category.toUpperCase()}</span>
+                        <h2 class="entertainment-title">${item.title}</h2>
+                        <div class="entertainment-meta">
+                            <span><i class="far fa-clock"></i> ${item.time}</span>
+                            <span><i class="far fa-eye"></i> ${Math.floor(Math.random() * 5000) + 1000}</span>
+                        </div>
+                        <p class="entertainment-excerpt">${item.excerpt}</p>
+                        <a href="${item.source}" class="read-more" target="_blank">Soma Zaidi <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                `;
+                
+                entertainmentGrid.appendChild(entertainmentCard);
+            });
+        }
+
+        // Function to load interviews
+        function loadInterviews() {
+            const interviewsGrid = document.getElementById('interviews-grid');
+            interviewsGrid.innerHTML = '';
+
+            interviewsData.forEach((interview, index) => {
+                const interviewCard = document.createElement('div');
+                interviewCard.className = 'interview-card';
+                
+                interviewCard.innerHTML = `
+                    <img src="${interview.image}" alt="${interview.artist}" class="interview-image">
+                    <div class="interview-content">
+                        <div class="interview-artist">${interview.artist}</div>
+                        <div class="interview-title">${interview.title}</div>
+                        <div class="interview-meta">
+                            <span><i class="far fa-calendar"></i> ${interview.date}</span>
+                            <span><i class="far fa-eye"></i> ${interview.views}</span>
+                        </div>
+                        <button class="play-button" data-video="${interview.video}">
+                            <i class="fas fa-play"></i> Tazama Mahojiano
+                        </button>
+                    </div>
+                `;
+                
+                interviewsGrid.appendChild(interviewCard);
+            });
+
+            // Add event listeners to play buttons
+            document.querySelectorAll('.play-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    const videoUrl = this.getAttribute('data-video');
+                    openVideoModal(videoUrl);
+                });
+            });
+        }
+
+        // Function to open video modal
+        function openVideoModal(videoUrl) {
+            const modal = document.getElementById('video-modal');
+            const modalVideo = document.getElementById('modal-video');
+            
+            modalVideo.src = videoUrl;
+            modal.style.display = 'flex';
+        }
+
+        // Function to close video modal
+        function closeVideoModal() {
+            const modal = document.getElementById('video-modal');
+            const modalVideo = document.getElementById('modal-video');
+            
+            modalVideo.src = '';
+            modal.style.display = 'none';
+        }
+
+        // Function to update breaking news
+        function updateBreakingNews() {
+            const randomIndex = Math.floor(Math.random() * breakingNews.length);
+            document.getElementById('breaking-text').textContent = breakingNews[randomIndex];
+        }
+
+        // Function to simulate auto-update (every 1 minute)
+        function autoUpdateEntertainment() {
+            const updateBanner = document.getElementById('update-banner');
+            updateBanner.style.display = 'flex';
+            
+            setTimeout(() => {
+                // Simulate adding new entertainment news
+                const newItem = {
+                    title: "Habari Mpya ya Burudani: " + new Date().toLocaleTimeString('sw-TZ'),
+                    category: ["muziki", "filamu", "komedi"][Math.floor(Math.random() * 3)],
+                    excerpt: "Habari mpya za burudani zimewasili kutoka chanzo chetu cha uhakika. Soma zaidi kwa kubofya kiungo hapa chini...",
+                    image: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                    source: "https://www.bbc.com/swahili",
+                    time: "Sasa hivi"
+                };
+                
+                entertainmentData.unshift(newItem);
+                loadEntertainment(document.querySelector('.filter-btn.active').getAttribute('data-filter'));
+                updateBreakingNews();
+                
+                updateBanner.style.display = 'none';
+            }, 2000);
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load initial entertainment and interviews
+            loadEntertainment();
+            loadInterviews();
+
+            // Set up filter buttons
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    loadEntertainment(this.getAttribute('data-filter'));
+                });
+            });
+
+            // Set up load more button
+            document.getElementById('load-more-btn').addEventListener('click', function() {
+                // Simulate loading more entertainment
+                autoUpdateEntertainment();
+            });
+
+            // Set up video thumbnail click events
+            document.querySelectorAll('.video-thumbnail').forEach(thumbnail => {
+                thumbnail.addEventListener('click', function() {
+                    const videoUrl = this.getAttribute('data-video');
+                    openVideoModal(videoUrl);
+                });
+            });
+
+            // Set up modal close button
+            document.getElementById('close-modal').addEventListener('click', closeVideoModal);
+
+            // Close modal when clicking outside the content
+            document.getElementById('video-modal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeVideoModal();
+                }
+            });
+
+            // Set up auto-update every 1 minute
+            setInterval(autoUpdateEntertainment, 60000); // 1 minute
+
+            // Update breaking news every 30 seconds
+            setInterval(updateBreakingNews, 30000); // 30 seconds
+
+            // Initial breaking news update
+            updateBreakingNews();
+        });
+
+        // Filter functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const entertainmentCards = document.querySelectorAll('.entertainment-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+
+                    const filterValue = this.getAttribute('data-filter');
+
+                    entertainmentCards.forEach(card => {
+                        if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joshua Media - Biashara 2025</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #041935;
+            --secondary: ##041935;
+            --accent: #e8f0fe;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --text: #333333;
+            --gradient: linear-gradient(135deg, #05162f, #031b39);
+            --business-gradient: linear-gradient(135deg, #071c3b, #042043);
+            --success: #34a853;
+        }
+
+        body {
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header and Navigation */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .logo i {
+            color: var(--accent);
+            margin-right: 12px;
+            font-size: 2.2rem;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0.7rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a i {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        nav ul li a:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Breaking News Bar with Live Clock */
+        .breaking-news {
+            background: linear-gradient(90deg, var(--primary), #0d47a1);
+            color: white;
+            padding: 1rem 0;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .breaking-news-content {
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .breaking-label {
+            background: white;
+            color: var(--primary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-right: 1.5rem;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .breaking-label i {
+            margin-right: 8px;
+        }
+
+        .breaking-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+            flex: 1;
+        }
+
+        /* Live Clock Styles */
+        .live-clock-container {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            margin-left: 1rem;
+            font-weight: 600;
+        }
+
+        .live-clock-container i {
+            margin-right: 8px;
+            color: var(--accent);
+        }
+
+        #live-clock {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        /* Business Hero Section */
+        .business-hero {
+            background: linear-gradient(rgba(13, 71, 161, 0.85), rgba(26, 115, 232, 0.9)), url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .business-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .business-hero p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Stock Market Section */
+        .stock-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .stock-section h2 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .stock-section h2 i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+
+        .stocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .stock-card {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border-left: 4px solid var(--primary);
+        }
+
+        .stock-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stock-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .stock-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stock-change {
+            font-weight: 600;
+        }
+
+        .positive {
+            color: var(--success);
+        }
+
+        .negative {
+            color: #ea4335;
+        }
+
+        /* Category Filters */
+        .category-filters {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .filters-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            background: var(--light);
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--secondary);
+            color: white;
+        }
+
+        /* Business Grid */
+        .business-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .business-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .business-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .business-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .business-content {
+            padding: 1.5rem;
+        }
+
+        .business-category {
+            display: inline-block;
+            background: var(--business-gradient);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .business-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+            line-height: 1.4;
+        }
+
+        .business-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+        }
+
+        .business-meta span {
+            display: flex;
+            align-items: center;
+        }
+
+        .business-meta i {
+            margin-right: 5px;
+            color: var(--primary);
+        }
+
+        .business-excerpt {
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .read-more {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .read-more i {
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .read-more:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Currency Exchange Section */
+        .currency-section {
+            background: var(--business-gradient);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .currency-section h2 {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .currency-section h2 i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .currencies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .currency-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .currency-card:hover {
+            transform: scale(1.05);
+        }
+
+        .currency-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .currency-rate {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Auto Update Banner */
+        .update-banner {
+            background: var(--business-gradient);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .update-banner i {
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.8rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            font-size: 1.4rem;
+        }
+
+        .footer-section h3 i {
+            margin-right: 12px;
+            color: var(--primary);
+        }
+
+        .footer-section p {
+            color: #ccc;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section ul li a i {
+            margin-right: 10px;
+            width: 20px;
+            color: var(--primary);
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .social-icons {
+            display: flex;
+            margin-top: 1.5rem;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 12px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .business-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 1.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0.5rem;
+            }
+
+            .business-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .business-hero p {
+                font-size: 1.2rem;
+            }
+
+            .breaking-news-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .breaking-label {
+                margin-right: 0;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .business-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .business-hero {
+                padding: 3rem 0;
+            }
+            
+            .stocks-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .currencies-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header and Navigation -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                Joshua<span>Media</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" target="_blank"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="news.html" target="_blank"><i class="fas fa-newspaper"></i> News</a></li>
+                    <li><a href="sports.html"><i class="fas fa-futbol"></i> Sports</a></li>
+                    <li><a href="entertainment.html" target="_blank"><i class="fas fa-film"></i> Entertainment</a></li>
+                    <li><a href="business.html" style="background: rgba(255, 255, 255, 0.2);"><i class="fas fa-chart-line"></i> Business</a></li>
+                    <li><a href="science.html"><i class="fas fa-flask"></i> Science</a></li>
+                    <li><a href="politics.html"><i class="fas fa-landmark"></i> Politics</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> About Me</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breaking News Bar with Live Clock -->
+    <div class="breaking-news">
+        <div class="container breaking-news-content">
+            <div class="breaking-label">
+                <i class="fas fa-bolt"></i> BIASHARA 2025
+            </div>
+            <div class="breaking-text" id="breaking-text">Benki Kuu ya Tanzania yapunguza kiwango cha riba kwa asilimia 0.5 - Juni 2025</div>
+            <div class="live-clock-container">
+                <i class="fas fa-clock"></i>
+                <span id="live-clock">Loading...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Business Hero Section -->
+    <section class="business-hero">
+        <div class="container">
+            <h1><b>Biashara 2025</b></h1>
+            <p><i>Pata habari za hivi punde za uchumi, soko la hisa, fedha na biashara za Tanzania na kimataifa kutoka Juni 2025 na kuendelea.</i></p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Auto Update Banner -->
+        <div class="update-banner" id="update-banner">
+            <i class="fas fa-sync-alt"></i>
+            <span>Habari za biashara 2025 zinasasishwa kila baada ya dakika 1</span>
+        </div>
+
+        <!-- Stock Market Section -->
+        <section class="stock-section">
+            <h2><i class="fas fa-chart-line"></i> Soko la Hisa Duniani - Juni 2025</h2>
+            <div class="stocks-grid" id="stocks-grid">
+                <!-- Stocks will be loaded here automatically -->
+            </div>
+        </section>
+
+        <!-- Currency Exchange Section -->
+        <section class="currency-section">
+            <h2><i class="fas fa-money-bill-wave"></i> Ubadilishaji wa Sarafu - Juni 2025</h2>
+            <div class="currencies-grid" id="currencies-grid">
+                <!-- Currencies will be loaded here automatically -->
+            </div>
+        </section>
+
+        <!-- Category Filters -->
+        <section class="category-filters">
+            <div class="filters-container">
+                <button class="filter-btn active" data-filter="all">Zote</button>
+                <button class="filter-btn" data-filter="tanzania">Tanzania 2025</button>
+                <button class="filter-btn" data-filter="drc">DRC 2025</button>
+                <button class="filter-btn" data-filter="usa">USA 2025</button>
+                <button class="filter-btn" data-filter="china">China 2025</button>
+                <button class="filter-btn" data-filter="rusia">Rusia 2025</button>
+                <button class="filter-btn" data-filter="canada">Canada 2025</button>
+                <button class="filter-btn" data-filter="eu">EU 2025</button>
+                <button class="filter-btn" data-filter="dubai">Dubai 2025</button>
+                <button class="filter-btn" data-filter="iran">Iran 2025</button>
+                <button class="filter-btn" data-filter="india">India 2025</button>
+                <button class="filter-btn" data-filter="africa">Africa 2025</button>
+            </div>
+        </section>
+
+        <!-- Business Grid -->
+        <section class="business-section">
+            <h2 style="font-size: 2rem; margin-bottom: 2rem; color: var(--secondary); display: flex; align-items: center;">
+                <i class="fas fa-chart-line"></i> Habari Mpya za Biashara 2025
+            </h2>
+            <div class="business-grid" id="business-grid">
+                <!-- Business articles will be loaded here automatically -->
+            </div>
+        </section>
+
+        <!-- Load More Button -->
+        <div style="text-align: center; margin: 3rem 0;">
+            <button id="load-more-btn" style="background: var(--primary); color: white; border: none; padding: 1rem 2rem; border-radius: 25px; font-weight: bold; cursor: pointer; transition: all 0.3s ease;">
+                Pakua Zaidi ya Habari <i class="fas fa-arrow-down"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-info-circle"></i> About Me</h3>
+                    <p><b>Joshua Media</b> ni tovuti ya habari inayolenga kutoa habari za kisasa, zenye uhakika na usahihi kwa wateja wetu. Tunazingatia michezo, siasa, biashara na burudani.</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/alphonse.nzese.9" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://whatsapp.com/dl/" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://x.com/Heritierilun?s=09" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/heritier_ilungaa?igsh=MXdidHVvazFvcGpsag==" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://youtube.com/@nzesetz6485?si=0ZlOj6iCILskf2CZ" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-link"></i> Viungo Muhimu</h3>
+                    <ul>
+                        <li><a href="index.html" target="_blank"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="news.html" target="_blank"><i class="fas fa-newspaper"></i> News</a></li>
+                        <li><a href="sports.html" target="_blank"><i class="fas fa-futbol"></i> Sports</a></li>
+                        <li><a href="entertainment.html" target="_blank"><i class="fas fa-film"></i> Entertainment</a></li>
+                        <li><a href="business.html" target="_blank"><i class="fas fa-chart-line"></i> Business</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-address-book"></i> Contact Me</h3>
+                    <ul>
+                        <li><a href="https://whatsapp.com/dl/code=IJscdXKGo9?mode=tac" target="_blank"><i class="fas fa-phone"></i> +255 757 539 470</a></li>
+                        <li><a href="mailto:nzesetz147@gmail.com"><i class="fas fa-envelope"></i> nzesetz147@gmail.com</a></li>
+                        <li><a href="https://maps.app.goo.gl/Z6yLUuwQZXzeqY3z6"><i class="fas fa-map-marker-alt"></i> S.L.P 1234, Nyarugusu Camp, Village G1</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Monday - Friday: 8:00 - 00:00</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Joshua Media.All rights reserved. |This website was made with love by JoshuaMedia.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Digital Clock Function
+        function updateClock() {
+            const now = new Date();
+            const days = ['Jumapili', 'Jumatatu', 'Jumanne', 'Jumatano', 'Alhamisi', 'Ijumaa', 'Jumamosi'];
+            const day = days[now.getDay()];
+            
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            let seconds = now.getSeconds();
+            
+            // Add leading zeros
+            hours = hours < 10 ? '0' + hours : hours;
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+            
+            const timeString = `${hours}:${minutes}:${seconds}`;
+            document.getElementById('live-clock').textContent = timeString;
+        }
+
+        // Update clock immediately and then every second
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        // Business data with multiple sources - ALL FROM JUNE 2025 AND BEYOND
+        const businessData = [
+            {
+                title: "Benki Kuu ya Tanzania yapunguza kiwango cha riba kwa asilimia 0.5 - Juni 2025",
+                category: "tanzania",
+                excerpt: "Benki Kuu ya Tanzania imepunguza kiwango cha riba kwa asilimia 0.5 kuanzia Juni 2025, hatua inayotarajiwa kuongeza uwekezaji na ukuaji wa uchumi...",
+                image: "https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.bot.go.tz",
+                time: "Sasa hivi"
+            },
+            {
+                title: "Kampuni ya DRC yapata uwekezaji wa dola bilioni 2 kutoka China - Juni 2025",
+                category: "drc",
+                excerpt: "Kampuni ya madini nchini DRC imepata uwekezaji mkubwa wa dola bilioni 2 kutoka China kwa ajili ya kupanua uchimbaji wa kobalt na shaba...",
+                image: "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.mining.com",
+                time: "Dakika 5 zilizopita"
+            },
+            {
+                title: "Soko la Hisa la Wall Street larejea kwenye rekodi mpya - Juni 2025",
+                category: "usa",
+                excerpt: "Soko la Hisa la Wall Street limefika rekodi mpya ya juu kabisa mnamo Juni 2025, likiongozwa na kampuni za teknolojia na afya...",
+                image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.bloomberg.com",
+                time: "Dakika 10 zilizopita"
+            },
+            {
+                title: "China yazindua programu mpya ya uwekezaji wa infrastruktura Afrika - Juni 2025",
+                category: "china",
+                excerpt: "Serikali ya China imezindua programu mpya ya uwekezaji wa infrastruktura barani Afrika, ikiwa na bajeti ya dola trilioni 1 kuanzia Juni 2025...",
+                image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.xinhuanet.com",
+                time: "Dakika 15 zilizopita"
+            },
+            {
+                title: "Rusia yaanza kutoa mafuta kwa sarafu ya rubles pekee - Juni 2025",
+                category: "rusia",
+                excerpt: "Rusia imeahidi kuendelea kutoa mafuta kwa nchi za Kiafrika kwa bei nafuu na kuanza kutumia sarafu ya rubles pekee kuanzia Juni 2025...",
+                image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.reuters.com",
+                time: "Dakika 20 zilizopita"
+            },
+            {
+                title: "Canada yapunguza ushuru wa kampuni kwa asilimia 2 - Juni 2025",
+                category: "canada",
+                excerpt: "Serikali ya Canada imepunguza kiwango cha ushuru wa kampuni kwa asilimia 2 kuanzia Juni 2025, hatua inayolenga kuvutia uwekezaji zaidi...",
+                image: "https://images.unsplash.com/photo-1517935706615-2717063c2225?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.theglobeandmail.com",
+                time: "Dakika 25 zilizopita"
+            },
+            {
+                title: "Umoja wa Ulaya ununua gesi asilia kutoka Tanzania - Juni 2025",
+                category: "eu",
+                excerpt: "Umoja wa Ulaya umeingia mkataba wa kununua gesi asilia kutoka Tanzania kuanzia Juni 2025, mkataba unaothaminiwa kuwa wa dola bilioni 10...",
+                image: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.ec.europa.eu",
+                time: "Dakika 30 zilizopita"
+            },
+            {
+                title: "Dubai yazindua kituo kipya cha kibiashara cha Kilimo - Juni 2025",
+                category: "dubai",
+                excerpt: "Dubai imezindua kituo kipya cha kibiashara cha kilimo cha kimataifa, kilichokusudiwa kuwa kituo kikuu cha biashara ya vyakula barani Asia na Afrika...",
+                image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.dubai.ae",
+                time: "Dakika 35 zilizopita"
+            },
+            {
+                title: "Iran yaanza kuuza mafuta kwa sarafu ya mfumo wa BRICS - Juni 2025",
+                category: "iran",
+                excerpt: "Iran imeahidi kuuza mafuta yake kwa sarafu ya mfumo wa BRICS badala ya dola, kuanzia Juni 2025, hatua inayozingatia kupunguza utegemezi wa dola...",
+                image: "https://images.unsplash.com/photo-1540957903334-5b5be0079590?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.presstv.ir",
+                time: "Dakika 40 zilizopita"
+            },
+            {
+                title: "India yafanikiwa kuongeza uzalishaji wa simu za mkononi - Juni 2025",
+                category: "india",
+                excerpt: "India imefanikiwa kuongeza uzalishaji wa simu za mkononi hadi milioni 50 kwa mwaka kuanzia Juni 2025, na kuwafanya wazalishaji wakuu duniani...",
+                image: "https://images.unsplash.com/photo-1556656793-08538906a9f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.indiatoday.in",
+                time: "Dakika 45 zilizopita"
+            },
+            {
+                title: "Kampuni ya Uber yaanza huduma ya usafiri wa ndege Tanzania - Juni 2025",
+                category: "tanzania",
+                excerpt: "Kampuni ya Uber imezindua huduma yake mpya ya usafiri wa ndege nchini Tanzania, ikianza na safari kati ya Dar es Salaam na Zanzibar...",
+                image: "https://images.unsplash.com/photo-1556388155-2ee00640db8b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.uber.com",
+                time: "Dakika 50 zilizopita"
+            },
+            {
+                title: "Benki ya Afrika yatoa mkopo wa dola milioni 500 kwa wakopaji wadogo - Juni 2025",
+                category: "africa",
+                excerpt: "Benki ya Afrika imezindua mkopo maalum wa dola milioni 500 kwa wakopaji wadogo na wa kati barani Afrika kuanzia Juni 2025...",
+                image: "https://images.unsplash.com/photo-1533759233673-aa9e28bdd6e1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.afdb.org",
+                time: "Dakika 55 zilizopita"
+            },
+            {
+                title: "Kampuni ya Tesla yafungua kiwanda kipya nchini Morocco - Juni 2025",
+                category: "africa",
+                excerpt: "Kampuni ya Tesla imefungua kiwanda kipya cha kuzalisha magari ya umeme nchini Morocco, kiwanda cha kwanza barani Afrika...",
+                image: "https://images.unsplash.com/photo-1560958089-b8a1929cea89?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.tesla.com",
+                time: "Saa 1 iliyopita"
+            },
+            {
+                title: "Amazon yaanza kituo cha usambazaji Tanzania - Juni 2025",
+                category: "tanzania",
+                excerpt: "Kampuni ya Amazon imezindua kituo chake cha kwanza cha usambazaji nchini Tanzania, kikichangia kuongeza fursa za kazi na biashara...",
+                image: "https://images.unsplash.com/photo-1523474253046-8cd2748b5fd2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.amazon.com",
+                time: "Saa 2 zilizopita"
+            }
+        ];
+
+        // Stocks data
+        const stocksData = [
+            { name: "DOW JONES", price: "35,842.15", change: "+0.75%", trend: "positive" },
+            { name: "NASDAQ", price: "14,876.23", change: "+1.25%", trend: "positive" },
+            { name: "S&P 500", price: "4,567.89", change: "+0.92%", trend: "positive" },
+            { name: "FTSE 100", price: "7,654.32", change: "-0.34%", trend: "negative" },
+            { name: "NIKKEI 225", price: "28,765.43", change: "+0.56%", trend: "positive" },
+            { name: "DAX", price: "15,678.90", change: "-0.21%", trend: "negative" },
+            { name: "HANG SENG", price: "19,876.54", change: "+1.12%", trend: "positive" },
+            { name: "DSEI", price: "1,845.67", change: "+0.45%", trend: "positive" }
+        ];
+
+        // Currencies data
+        const currenciesData = [
+            { name: "USD/TZS", rate: "2,345.67", change: "+0.12%" },
+            { name: "EUR/TZS", rate: "2,567.89", change: "-0.08%" },
+            { name: "GBP/TZS", rate: "2,987.65", change: "+0.15%" },
+            { name: "CNY/TZS", rate: "325.43", change: "+0.05%" },
+            { name: "INR/TZS", rate: "28.76", change: "-0.03%" },
+            { name: "ZAR/TZS", rate: "125.67", change: "+0.20%" },
+            { name: "KES/TZS", rate: "16.54", change: "-0.10%" },
+            { name: "UGX/TZS", rate: "0.65", change: "+0.02%" }
+        ];
+
+        // Breaking business news - ALL FROM JUNE 2025 AND BEYOND
+        const breakingNews = [
+            "Benki Kuu ya Tanzania yapunguza kiwango cha riba kwa asilimia 0.5 - Juni 2025",
+            "Kampuni ya DRC yapata uwekezaji wa dola bilioni 2 kutoka China - Juni 2025",
+            "Soko la Hisa la Wall Street larejea kwenye rekodi mpya - Juni 2025",
+            "China yazindua programu mpya ya uwekezaji wa infrastruktura Afrika - Juni 2025",
+            "Rusia yaanza kutoa mafuta kwa sarafu ya rubles pekee - Juni 2025"
+        ];
+
+        // Function to load business articles
+        function loadBusiness(filter = 'all') {
+            const businessGrid = document.getElementById('business-grid');
+            businessGrid.innerHTML = '';
+
+            const filteredBusiness = filter === 'all' ? businessData : businessData.filter(item => item.category === filter);
+
+            filteredBusiness.forEach((item, index) => {
+                const businessCard = document.createElement('article');
+                businessCard.className = 'business-card';
+                businessCard.setAttribute('data-category', item.category);
+                
+                businessCard.innerHTML = `
+                    <img src="${item.image}" alt="${item.title}" class="business-image">
+                    <div class="business-content">
+                        <span class="business-category">${item.category.toUpperCase()}</span>
+                        <h2 class="business-title">${item.title}</h2>
+                        <div class="business-meta">
+                            <span><i class="far fa-clock"></i> ${item.time}</span>
+                            <span><i class="far fa-eye"></i> ${Math.floor(Math.random() * 5000) + 1000}</span>
+                        </div>
+                        <p class="business-excerpt">${item.excerpt}</p>
+                        <a href="${item.source}" class="read-more" target="_blank">Soma Zaidi <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                `;
+                
+                businessGrid.appendChild(businessCard);
+            });
+        }
+
+        // Function to load stocks
+        function loadStocks() {
+            const stocksGrid = document.getElementById('stocks-grid');
+            stocksGrid.innerHTML = '';
+
+            stocksData.forEach((stock, index) => {
+                const stockCard = document.createElement('div');
+                stockCard.className = 'stock-card';
+                
+                stockCard.innerHTML = `
+                    <div class="stock-name">${stock.name}</div>
+                    <div class="stock-price">${stock.price}</div>
+                    <div class="stock-change ${stock.trend}">${stock.change}</div>
+                `;
+                
+                stocksGrid.appendChild(stockCard);
+            });
+        }
+
+        // Function to load currencies
+        function loadCurrencies() {
+            const currenciesGrid = document.getElementById('currencies-grid');
+            currenciesGrid.innerHTML = '';
+
+            currenciesData.forEach((currency, index) => {
+                const currencyCard = document.createElement('div');
+                currencyCard.className = 'currency-card';
+                
+                // Determine if change is positive or negative
+                const changeClass = currency.change.startsWith('+') ? 'positive' : 'negative';
+                
+                currencyCard.innerHTML = `
+                    <div class="currency-name">${currency.name}</div>
+                    <div class="currency-rate">${currency.rate}</div>
+                    <div class="stock-change ${changeClass}">${currency.change}</div>
+                `;
+                
+                currenciesGrid.appendChild(currencyCard);
+            });
+        }
+
+        // Function to update breaking news
+        function updateBreakingNews() {
+            const randomIndex = Math.floor(Math.random() * breakingNews.length);
+            document.getElementById('breaking-text').textContent = breakingNews[randomIndex];
+        }
+
+        // Function to simulate auto-update (every 1 minute)
+        function autoUpdateBusiness() {
+            const updateBanner = document.getElementById('update-banner');
+            updateBanner.style.display = 'flex';
+            
+            setTimeout(() => {
+                // Simulate adding new business news
+                const newItem = {
+                    title: "Habari Mpya ya Biashara: " + new Date().toLocaleTimeString('sw-TZ'),
+                    category: ["tanzania", "usa", "china"][Math.floor(Math.random() * 3)],
+                    excerpt: "Habari mpya za biashara zimewasili kutoka chanzo chetu cha uhakika. Soma zaidi kwa kubofya kiungo hapa chini...",
+                    image: "https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                    source: "https://www.bloomberg.com",
+                    time: "Sasa hivi"
+                };
+                
+                businessData.unshift(newItem);
+                loadBusiness(document.querySelector('.filter-btn.active').getAttribute('data-filter'));
+                updateBreakingNews();
+                
+                // Update stocks and currencies with random changes
+                updateStocksAndCurrencies();
+                
+                updateBanner.style.display = 'none';
+            }, 2000);
+        }
+
+        // Function to update stocks and currencies with random changes
+        function updateStocksAndCurrencies() {
+            // Update stocks with random changes
+            stocksData.forEach(stock => {
+                const change = (Math.random() * 2 - 1).toFixed(2);
+                stock.change = change >= 0 ? `+${change}%` : `${change}%`;
+                stock.trend = change >= 0 ? "positive" : "negative";
+            });
+            
+            // Update currencies with random changes
+            currenciesData.forEach(currency => {
+                const change = (Math.random() * 0.3 - 0.15).toFixed(2);
+                currency.change = change >= 0 ? `+${change}%` : `${change}%`;
+            });
+            
+            loadStocks();
+            loadCurrencies();
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load initial business, stocks and currencies
+            loadBusiness();
+            loadStocks();
+            loadCurrencies();
+
+            // Set up filter buttons
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    loadBusiness(this.getAttribute('data-filter'));
+                });
+            });
+
+            // Set up load more button
+            document.getElementById('load-more-btn').addEventListener('click', function() {
+                // Simulate loading more business news
+                autoUpdateBusiness();
+            });
+
+            // Set up auto-update every 1 minute
+            setInterval(autoUpdateBusiness, 60000); // 1 minute
+
+            // Update breaking news every 30 seconds
+            setInterval(updateBreakingNews, 30000); // 30 seconds
+
+            // Update stocks and currencies every 2 minutes
+            setInterval(updateStocksAndCurrencies, 120000); // 2 minutes
+
+            // Initial breaking news update
+            updateBreakingNews();
+        });
+
+        // Filter functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const businessCards = document.querySelectorAll('.business-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+
+                    const filterValue = this.getAttribute('data-filter');
+
+                    businessCards.forEach(card => {
+                        if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

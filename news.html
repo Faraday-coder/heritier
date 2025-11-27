@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joshua Media - Habari Mpya</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #e63946;
+            --secondary: #1d3557;
+            --accent: #f1faee;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --text: #333333;
+            --gradient: linear-gradient(135deg, #040830, #08043b);
+            --news-gradient: linear-gradient(135deg, #2d1b69, #3d2982);
+        }
+
+        body {
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header and Navigation */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .logo i {
+            color: var(--accent);
+            margin-right: 12px;
+            font-size: 2.2rem;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0.7rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a i {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        nav ul li a:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Breaking News Bar with Live Clock */
+        .breaking-news {
+            background: linear-gradient(90deg, var(--primary), #c1121f);
+            color: white;
+            padding: 1rem 0;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 12px rgba(230, 57, 70, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .breaking-news-content {
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .breaking-label {
+            background: white;
+            color: var(--primary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-right: 1.5rem;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .breaking-label i {
+            margin-right: 8px;
+        }
+
+        .breaking-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+            flex: 1;
+        }
+
+        /* Live Clock Styles */
+        .live-clock-container {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            margin-left: 1rem;
+            font-weight: 600;
+        }
+
+        .live-clock-container i {
+            margin-right: 8px;
+            color: var(--accent);
+        }
+
+        #live-clock {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        /* News Hero Section */
+        .news-hero {
+            background: linear-gradient(rgba(45, 27, 105, 0.85), rgba(45, 27, 105, 0.9)), url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .news-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .news-hero p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Category Filters */
+        .category-filters {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .filters-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            background: var(--light);
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--secondary);
+            color: white;
+        }
+
+        /* News Grid */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .news-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .news-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .news-content {
+            padding: 1.5rem;
+        }
+
+        .news-category {
+            display: inline-block;
+            background: var(--news-gradient);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .news-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+            line-height: 1.4;
+        }
+
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+        }
+
+        .news-meta span {
+            display: flex;
+            align-items: center;
+        }
+
+        .news-meta i {
+            margin-right: 5px;
+            color: var(--primary);
+        }
+
+        .news-excerpt {
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .read-more {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .read-more i {
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .read-more:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Auto Update Banner */
+        .update-banner {
+            background: var(--news-gradient);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .update-banner i {
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.8rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            font-size: 1.4rem;
+        }
+
+        .footer-section h3 i {
+            margin-right: 12px;
+            color: var(--primary);
+        }
+
+        .footer-section p {
+            color: #ccc;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section ul li a i {
+            margin-right: 10px;
+            width: 20px;
+            color: var(--primary);
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .social-icons {
+            display: flex;
+            margin-top: 1.5rem;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 12px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .news-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 1.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0.5rem;
+            }
+
+            .news-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .news-hero p {
+                font-size: 1.2rem;
+            }
+
+            .breaking-news-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .breaking-label {
+                margin-right: 0;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .news-hero {
+                padding: 3rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header and Navigation -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-newspaper"></i>
+                Joshua<span>Media</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" target="_blank"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="news.html" style="background: rgba(255, 255, 255, 0.2);"><i class="fas fa-newspaper"></i> News</a></li>
+                    <li><a href="sports.html"><i class="fas fa-futbol"></i> Sports</a></li>
+                    <li><a href="entertainment.html" target="_blank"><i class="fas fa-film"></i> Entertainment</a></li>
+                    <li><a href="business.html" target="_blank"><i class="fas fa-chart-line"></i> Business</a></li>
+                    <li><a href="science.html" target="_blank"><i class="fas fa-flask"></i> Science</a></li>
+                    <li><a href="politics.html" target="_blank"><i class="fas fa-landmark"></i> Politics</a></li>
+                    <li><a href="about.html" target="_blank"><i class="fas fa-info-circle"></i> About Me</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breaking News Bar with Live Clock -->
+    <div class="breaking-news">
+        <div class="container breaking-news-content">
+            <div class="breaking-label">
+                <i class="fas fa-bolt"></i> HABARI MPYA
+            </div>
+            <div class="breaking-text" id="breaking-text">Mabadiliko makubwa yanayotarajiwa katika siasa za Tanzania na dunia kwa ujumla</div>
+            <div class="live-clock-container">
+                <i class="fas fa-clock"></i>
+                <span id="live-clock">Loading...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- News Hero Section -->
+    <section class="news-hero">
+        <div class="container">
+            <h1><b>Habari Mpya Duniani Kote</b></h1>
+            <p><i>Pata habari za hivi punde kutoka Tanzania, Afrika na duniani kote. Tunakuletea matangazo ya kwanza kabisa na uhakika wa habari.</i></p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Auto Update Banner -->
+        <div class="update-banner" id="update-banner">
+            <i class="fas fa-sync-alt"></i>
+            <span>Habari zinasisitiza kiotomatiki kila baada ya dakika 5</span>
+        </div>
+
+        <!-- Category Filters -->
+        <section class="category-filters">
+            <div class="filters-container">
+                <button class="filter-btn active" data-filter="all">Zote</button>
+                <button class="filter-btn" data-filter="tanzania">Tanzania</button>
+                <button class="filter-btn" data-filter="africa">Afrika</button>
+                <button class="filter-btn" data-filter="dunia">Dunia</button>
+                <button class="filter-btn" data-filter="siasa">Siasa</button>
+                <button class="filter-btn" data-filter="uchumi">Uchumi</button>
+                <button class="filter-btn" data-filter="afya">Afya</button>
+                <button class="filter-btn" data-filter="teknolojia">Teknolojia</button>
+                <button class="filter-btn" data-filter="nyarugusu">Nyarugusu</button>
+            </div>
+        </section>
+
+        <!-- News Grid -->
+        <section class="news-section">
+            <h2 style="font-size: 2rem; margin-bottom: 2rem; color: var(--secondary); display: flex; align-items: center;">
+                <i class="fas fa-newspaper"></i> Habari Mpya Zaidi
+            </h2>
+            <div class="news-grid" id="news-grid">
+                <!-- News articles will be loaded here automatically -->
+            </div>
+        </section>
+
+        <!-- Load More Button -->
+        <div style="text-align: center; margin: 3rem 0;">
+            <button id="load-more-btn" style="background: var(--primary); color: white; border: none; padding: 1rem 2rem; border-radius: 25px; font-weight: bold; cursor: pointer; transition: all 0.3s ease;">
+                Pakua Zaidi ya Habari <i class="fas fa-arrow-down"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-info-circle"></i> About Me</h3>
+                    <p><b>Joshua Media</b> ni tovuti ya habari inayolenga kutoa habari za kisasa, zenye uhakika na usahihi kwa wateja wetu. Tunazingatia michezo, siasa, biashara na burudani.</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/alphonse.nzese.9" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://whatsapp.com/dl/" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://x.com/Heritierilun?s=09" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/heritier_ilungaa?igsh=MXdidHVvazFvcGpsag==" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://youtube.com/@nzesetz6485?si=0ZlOj6iCILskf2CZ" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-link"></i> Viungo Muhimu</h3>
+                    <ul>
+                        <li><a href="index.html" target="_blank"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="news.html" target="_blank"><i class="fas fa-newspaper"></i> News</a></li>
+                        <li><a href="sports.html" target="_blank"><i class="fas fa-futbol"></i> Sports</a></li>
+                        <li><a href="entertainment.html"><i class="fas fa-film"></i> Entertainment</a></li>
+                        <li><a href="business.html"><i class="fas fa-chart-line"></i> Business</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-address-book"></i> Contact Me</h3>
+                    <ul>
+                        <li><a href="https://whatsapp.com/dl/code=IJscdXKGo9?mode=tac"><i class="fas fa-phone"></i> +255 757 539 470</a></li>
+                        <li><a href="mailto:nzesetz147@gmail.com"><i class="fas fa-envelope"></i> nzesetz147@gmail.com</a></li>
+                        <li><a href="https://maps.app.goo.gl/Z6yLUuwQZXzeqY3z6"><i class="fas fa-map-marker-alt"></i> S.L.P 1234, Nyarugusu Camp, Village G1</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Monday - Friday: 8:00 - 00:00</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Joshua Media.All rights reserved. |This website was made with love by JoshuaMedia.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Digital Clock Function
+        function updateClock() {
+            const now = new Date();
+            const days = ['Jumapili', 'Jumatatu', 'Jumanne', 'Jumatano', 'Alhamisi', 'Ijumaa', 'Jumamosi'];
+            const day = days[now.getDay()];
+            
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            let seconds = now.getSeconds();
+            
+            // Add leading zeros
+            hours = hours < 10 ? '0' + hours : hours;
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+            
+            const timeString = `${hours}:${minutes}:${seconds}`;
+            document.getElementById('live-clock').textContent = timeString;
+        }
+
+        // Update clock immediately and then every second
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        // News data with multiple sources
+        const newsData = [
+            {
+                title: "Rais Samia atoa tamko muhimu kuhusu uchaguzi ujao",
+                category: "tanzania",
+                excerpt: "Rais Samia Suluhu Hassan ametoa tamko muhimu kuhusu mabadiliko katika mfumo wa uchaguzi nchini Tanzania...",
+                image: "https://images.unsplash.com/photo-1580137189272-c9379f8864fd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.bbc.com/swahili",
+                time: "Sasa hivi"
+            },
+            {
+                title: "Mgogoro wa Ukraine na Russia unaendelea kuwa mbaya",
+                category: "dunia",
+                excerpt: "Vita vya Ukraine na Russia vinaendelea kukua na athari zake zikiwadia nchi jirani za Ulaya...",
+                image: "https://images.unsplash.com/photo-1589321560660-b6b8b5a37b0e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.reuters.com",
+                time: "Dakika 15 zilizopita"
+            },
+            {
+                title: "Uchumi wa Tanzania unakua kwa kasi rekebisho",
+                category: "uchumi",
+                excerpt: "Benki Kuu ya Tanzania imetangaza ukuaji wa uchumi wa asilimia 5.4 katika robo ya kwanza ya mwaka...",
+                image: "https://images.unsplash.com/photo-1604594849809-dfedbc827105?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.thecitizen.co.tz",
+                time: "Saa 1 iliyopita"
+            },
+            {
+                title: "Mgogoro wa Gaza unaendelea kuleta hasara kubwa",
+                category: "dunia",
+                excerpt: "Mgogoro kati ya Israel na Palestine umekuwa ukileta hasara kubwa za kihisia na kiuchumi pande zote mbili...",
+                image: "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.aljazeera.com",
+                time: "Saa 2 zilizopita"
+            },
+            {
+                title: "Kambi ya Nyarugusu yapata misaada ya chakula",
+                category: "nyarugusu",
+                excerpt: "Wakimbizi wa kambi ya Nyarugusu wamepata misaada mpya ya chakula kutoka kwa WFP baada ya kukabiliwa na uhaba...",
+                image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.unhcr.org",
+                time: "Saa 3 zilizopita"
+            },
+            {
+                title: "Teknolojia ya AI inabadilisha sekta ya afya Tanzania",
+                category: "teknolojia",
+                excerpt: "Hospitali kuu ya Muhimbili imeanzisha matumizi ya akili bandia katika utambuzi wa magonjwa...",
+                image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.techinafrica.com",
+                time: "Saa 4 zilizopita"
+            },
+            {
+                title: "Uganda yaanza uzalishaji wa mafuta ya petroli",
+                category: "africa",
+                excerpt: "Uganda imeanza uzalishaji wa mafuta ya petroli rasmi leo, ikitarajiwa kuongeza pato la uchumi kwa asilimia 10...",
+                image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.monitor.co.ug",
+                time: "Saa 5 zilizopita"
+            },
+            {
+                title: "Bodi ya mikopo yatoa mikopo kwa wakulima",
+                category: "uchumi",
+                excerpt: "Bodi ya Mikopo ya Wakulima imetangaza mpango mpya wa kuwapa mikopo wakulima wadogo bila dhamana...",
+                image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.ippmedia.com",
+                time: "Saa 6 zilizopita"
+            },
+            {
+                title: "Wagombea ubunge wajiandaa kwa kampeni",
+                category: "siasa",
+                excerpt: "Wagombea ubunge katika majimbo mbalimbali nchini wameanza kujiandaa kwa kampeni za uchaguzi ujao...",
+                image: "https://images.unsplash.com/photo-1529107386315-95eab0c55dd9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.mwananchi.co.tz",
+                time: "Saa 7 zilizopita"
+            },
+            {
+                title: "Korea Kaskazini yafanya majaribio ya kombora",
+                category: "dunia",
+                excerpt: "Korea Kaskazini imefanya majaribio ya kombora la balisti kwenye bahari ya Japan, yakiwashangaza watawala wa kimataifa...",
+                image: "https://images.unsplash.com/photo-1580136579312-94651dfd596d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.cnn.com",
+                time: "Saa 8 zilizopita"
+            },
+            {
+                title: "Watalii wameanza kurudi Tanzania",
+                category: "uchumi",
+                excerpt: "Idadi ya watalii wanaotembelea Tanzania imeanza kupanda tena baada ya kushuka kutokana na COVID-19...",
+                image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.tanzaniatouristboard.com",
+                time: "Saa 9 zilizopita"
+            },
+            {
+                title: "Madawa ya kulevya yanavamia vijijini",
+                category: "afya",
+                excerpt: "Serikali imeonya kuwa madawa ya kulevya yameenea kwa kasi katika maeneo ya vijijini na kuwahatarisha vijana...",
+                image: "https://images.unsplash.com/photo-1517673132405-a56a62b18caf?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                source: "https://www.dailynews.co.tz",
+                time: "Saa 10 zilizopita"
+            }
+        ];
+
+        // Breaking news messages
+        const breakingNews = [
+            "Rais Samia atoa tamko muhimu kuhusu uchaguzi ujao",
+            "Mgogoro wa Gaza unaendelea kuleta hasara kubwa",
+            "Uchumi wa Tanzania unakua kwa kasi rekebisho",
+            "Kambi ya Nyarugusu yapata misaada ya chakula",
+            "Teknolojia ya AI inabadilisha sekta ya afya Tanzania"
+        ];
+
+        // Function to load news articles
+        function loadNews(filter = 'all') {
+            const newsGrid = document.getElementById('news-grid');
+            newsGrid.innerHTML = '';
+
+            const filteredNews = filter === 'all' ? newsData : newsData.filter(news => news.category === filter);
+
+            filteredNews.forEach((news, index) => {
+                const newsCard = document.createElement('article');
+                newsCard.className = 'news-card';
+                newsCard.setAttribute('data-category', news.category);
+                
+                newsCard.innerHTML = `
+                    <img src="${news.image}" alt="${news.title}" class="news-image">
+                    <div class="news-content">
+                        <span class="news-category">${news.category.toUpperCase()}</span>
+                        <h2 class="news-title">${news.title}</h2>
+                        <div class="news-meta">
+                            <span><i class="far fa-clock"></i> ${news.time}</span>
+                            <span><i class="far fa-eye"></i> ${Math.floor(Math.random() * 5000) + 1000}</span>
+                        </div>
+                        <p class="news-excerpt">${news.excerpt}</p>
+                        <a href="${news.source}" class="read-more" target="_blank">Soma Zaidi <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                `;
+                
+                newsGrid.appendChild(newsCard);
+            });
+        }
+
+        // Function to update breaking news
+        function updateBreakingNews() {
+            const randomIndex = Math.floor(Math.random() * breakingNews.length);
+            document.getElementById('breaking-text').textContent = breakingNews[randomIndex];
+        }
+
+        // Function to simulate auto-update
+        function autoUpdateNews() {
+            const updateBanner = document.getElementById('update-banner');
+            updateBanner.style.display = 'flex';
+            
+            setTimeout(() => {
+                // Simulate adding new news
+                const newNews = {
+                    title: "Habari Mpya: " + new Date().toLocaleTimeString('sw-TZ'),
+                    category: ["tanzania", "africa", "dunia"][Math.floor(Math.random() * 3)],
+                    excerpt: "Habari mpya zimewasili kutoka chanzo chetu cha uhakika. Soma zaidi kwa kubofya kiungo hapa chini...",
+                    image: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                    source: "https://www.bbc.com/swahili",
+                    time: "Sasa hivi"
+                };
+                
+                newsData.unshift(newNews);
+                loadNews(document.querySelector('.filter-btn.active').getAttribute('data-filter'));
+                updateBreakingNews();
+                
+                updateBanner.style.display = 'none';
+            }, 3000);
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load initial news
+            loadNews();
+
+            // Set up filter buttons
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    loadNews(this.getAttribute('data-filter'));
+                });
+            });
+
+            // Set up load more button
+            document.getElementById('load-more-btn').addEventListener('click', function() {
+                // Simulate loading more news
+                autoUpdateNews();
+            });
+
+            // Set up auto-update every 5 minutes
+            setInterval(autoUpdateNews, 300000); // 5 minutes
+
+            // Update breaking news every 2 minutes
+            setInterval(updateBreakingNews, 120000); // 2 minutes
+
+            // Initial breaking news update
+            updateBreakingNews();
+        });
+
+        // Filter functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const newsCards = document.querySelectorAll('.news-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+
+                    const filterValue = this.getAttribute('data-filter');
+
+                    newsCards.forEach(card => {
+                        if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
